@@ -910,7 +910,7 @@
           </div>
         </div>
         <div class="dday-badge">
-          <span id="ddayMain">D-13</span>
+          <span id="ddayMain">D-Day</span>
           <span class="dday-sub" id="ddaySub">출발 전</span>
         </div>
       </div>
@@ -1273,7 +1273,7 @@
 
     function todaySeoulStr() {
       const now = new Date();
-      const kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+      const kst = new Date(now.getTime() + 9 * 3600000);
       return kst.toISOString().slice(0, 10);
     }
 
@@ -1295,6 +1295,23 @@
         subEl.textContent = "귀국 후";
       }
     }
+
+    let lastSeoulDate = todaySeoulStr();
+    function refreshIfDateChanged() {
+      const today = todaySeoulStr();
+      if (today !== lastSeoulDate) {
+        lastSeoulDate = today;
+        updateDday();
+        renderDays();
+      } else {
+        updateDday();
+      }
+    }
+    setInterval(refreshIfDateChanged, 60000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshIfDateChanged();
+    });
+    window.addEventListener("pageshow", refreshIfDateChanged);
 
     function isDayDone(day) { return localStorage.getItem("afp_done_" + day) === "1"; }
     function toggleDayDone(day) {
