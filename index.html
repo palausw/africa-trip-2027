@@ -112,11 +112,22 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: 26px;
-      line-height: 1.18;
+      font-size: clamp(22px, 5.8vw, 26px);
+      line-height: 1.2;
       margin: 0 0 6px;
       font-weight: 400;
       letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+
+    .hero-break {
+      display: inline;
+    }
+
+    @media (min-width: 520px) {
+      .hero-break {
+        display: none;
+      }
     }
 
     .hero-meta {
@@ -903,7 +914,7 @@
     <header class="hero">
       <div class="hero-top">
         <div class="hero-title-group">
-          <h1 class="hero-title">아프리카 3기 24일 일정 보드</h1>
+          <h1 class="hero-title">아프리카 3기<br class="hero-break" /> 24일 일정 보드</h1>
           <div class="hero-meta">
             <span><svg class="glyph"><use href="#glyph-calendar"></use></svg>2026.12.31 — 2027.01.23</span>
             <span><svg class="glyph"><use href="#glyph-map-pin"></use></svg>7개국 · 23박 24일</span>
