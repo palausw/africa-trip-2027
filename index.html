@@ -2014,7 +2014,7 @@
                   </div>
                   <div class="dining-tags">
                     <span class="dining-tag">${p.meal}</span>
-                    ${p.price && p.price !== "·" ? `<span class="dining-tag">${p.price}</span>` : ""}
+                    ${p.price && p.price !== "·" ? `<span class="dining-tag">${({ "$": "가격 저렴", "$$": "가격 보통", "$$$": "가격 비쌈", "$$$$": "가격 고급" }[p.price] || p.price)}</span>` : ""}
                     <span class="dining-tag">${p.hours}</span>
                   </div>
                   <div class="dining-desc">${p.desc}</div>
