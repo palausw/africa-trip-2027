@@ -796,6 +796,69 @@
     .stay-name { font-size: 14.5px; font-weight: 600; color: var(--ink); }
     .stay-sub { font-size: 13px; color: var(--ink-muted); }
 
+    /* Visa Summary in Packing View */
+    .visa-summary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .visa-summary-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .visa-summary-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .visa-badge-pre {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(196, 86, 62, 0.12);
+      color: #b5452e;
+      white-space: nowrap;
+    }
+
+    .visa-badge-local {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--olive-soft);
+      color: var(--olive);
+      white-space: nowrap;
+    }
+
+    .visa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--olive);
+      text-decoration: underline;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .visa-badge-pre {
+        background: rgba(235, 118, 92, 0.18);
+        color: #f4957f;
+      }
+    }
+
     /* Packing View */
     .pack-card {
       background: var(--bg-elevated);
@@ -908,6 +971,7 @@
     <symbol id="glyph-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
     <symbol id="glyph-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
     <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
   </svg>
 
   <div class="wrap">
@@ -1043,6 +1107,57 @@
 
     <!-- Packing View -->
     <section id="view-packing" class="hidden">
+      <h2 class="section-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
+        국가별 비자 · 의무보험
+      </h2>
+      <div class="visa-summary">
+        <div class="visa-summary-title">케냐만 사전 신청 · 나머지는 현지 진행</div>
+        <div class="visa-summary-sub">
+          한국 여권 1인 합계: <strong>사전 USD 30~(약 40,400원~)</strong> + <strong>현지 USD 144(약 194,100원)</strong> + <strong>나미비아 NAD 1,600~2,000(약 120,000~150,100원)</strong> → 총 <strong>약 35.5~38.5만 원</strong><br />
+          <span style="font-size:12px">※ 환율 기준: 2026-12-23 (1 USD ≈ 1,348원 · 1 NAD ≈ 75원), 미국 여권은 탄자니아 +USD 50(약 +67,400원)</span>
+        </div>
+      </div>
+      <div class="board-grid" style="margin-bottom: 20px;">
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇰🇪 케냐 · eTA</span>
+            <span class="visa-badge-pre">사전 신청 필수</span>
+          </div>
+          <div class="stay-name">1인 USD 30부터 (약 40,400원~) · 카드 결제</div>
+          <div class="stay-sub">한·미 여권 모두 출국 1~2주 전 온라인 개별 신청(심사 약 3영업일). 여권(6개월+), 얼굴 사진, 항공·숙소 정보 준비. 승인서 모바일 저장 + 출력본 권장.</div>
+          <a class="visa-link" href="https://etakenya.go.ke/" target="_blank" rel="noopener">케냐 eTA 공식 사이트 열기 ↗</a>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇹🇿 탄자니아 · 도착비자 + NIC 보험</span>
+            <span class="visa-badge-local">현지 진행</span>
+          </div>
+          <div class="stay-name">비자 USD 50 (약 67,400원) · 보험 USD 44 (약 59,300원)</div>
+          <div class="stay-sub">육로 국경 도착비자(미국 여권 복수 USD 100 / 약 134,800원). USD 현금 권장(카드 수수료). NIC 의무보험은 여행사 사전 가입 후 증명서 배포, 현지에서 인솔자에게 정산(본토·잔지바르 통합).</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇿🇲🇿🇼 잠비아·짐바브웨 · KAZA 유니비자</span>
+            <span class="visa-badge-local">현지 진행</span>
+          </div>
+          <div class="stay-name">1인 USD 50 (약 67,400원) · USD 현금 권장</div>
+          <div class="stay-sub">최대 30일 양국 복수 왕래 통합비자(한·미 여권 동일). 여권(6개월+, 빈 사증 페이지), 입출국·숙소 정보 준비.</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇳🇦 나미비아 · 도착비자</span>
+            <span class="visa-badge-local">현지 진행</span>
+          </div>
+          <div class="stay-name">NAD 1,600~2,000 (약 USD 90 / 약 120,000~150,100원)</div>
+          <div class="stay-sub">빈트후크 공항 도착비자 구매(한·미 여권 동일, 카드 결제). 여권 유효기간 6개월+ 및 <strong>빈 사증 페이지 3면 이상</strong> 필수.</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+        준비물 체크리스트
+      </h2>
       <div class="add-row">
         <input class="add-input" id="newPackInput" type="text" placeholder="챙길 물건 추가 (예: 망원경, 상비약)" />
         <button class="add-btn" id="addPackBtn" type="button">추가</button>
@@ -1247,7 +1362,8 @@
     ];
 
     const DEFAULT_PACK = [
-      { id: "passport", label: "여권 · 황열병 예방접종 증명서 · E-티켓 사본", note: "국경 이동 및 비자 확인 필수" },
+      { id: "passport", label: "여권 · 황열병 예방접종 증명서 · E-티켓 사본", note: "유효기간 6개월+ · 빈 사증 페이지 3면 이상(나미비아)" },
+      { id: "kenya_eta", label: "케냐 eTA 승인서 (모바일 저장 · 출력본)", note: "출국 전 개별 신청 · USD 30~(약 40,400원~)" },
       { id: "plug_za", label: "남아공 전용 멀티어댑터 (Type M) · 멀티탭", note: "나라별 콘센트 규격 대비" },
       { id: "safari_bag", label: "2박 3일 세렝게티 사파리용 소형 백팩/더플백", note: "1/4 아루샤 출발 시 별도 분리" },
       { id: "dust_gear", label: "사막·사파리 방진 마스크 · 선글라스 · 모자", note: "세렝게티·나미브사막" },
