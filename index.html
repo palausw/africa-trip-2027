@@ -209,10 +209,10 @@
 
     .tabs-bar {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 3px;
       background: var(--bg-inset);
-      padding: 5px;
+      padding: 4px;
       border-radius: var(--radius-md);
       margin-bottom: 14px;
       border: 1px solid var(--line);
@@ -951,6 +951,150 @@
       color: var(--ink-subtle);
     }
 
+    /* Dining View */
+    .dining-summary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dining-group {
+      margin-bottom: 20px;
+    }
+
+    .dining-group-head {
+      background: var(--bg-inset);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .dining-group-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dining-group-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .dining-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+
+    .dining-card.picked {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .dining-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dining-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .dining-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--bg-inset);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dining-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .dining-tag {
+      background: var(--bg-inset);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .dining-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .dining-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .dining-map-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .dining-fav-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-inset);
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dining-fav-btn.picked {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1005,6 +1149,7 @@
       <button class="tab-btn" data-tab="optional"><svg class="glyph"><use href="#glyph-tag"></use></svg>선택</button>
       <button class="tab-btn" data-tab="flights"><svg class="glyph"><use href="#glyph-plane"></use></svg>항공</button>
       <button class="tab-btn" data-tab="stays"><svg class="glyph"><use href="#glyph-bed"></use></svg>숙소</button>
+      <button class="tab-btn" data-tab="dining"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>맛집</button>
       <button class="tab-btn" data-tab="packing"><svg class="glyph"><use href="#glyph-check-circle"></use></svg>준비</button>
     </nav>
 
@@ -1103,6 +1248,35 @@
         <div class="progress-summary">총 11곳 · 23박 (전 숙소 조식 포함 · 2인 1실)</div>
       </div>
       <div class="board-grid" id="staysGrid"></div>
+    </section>
+
+    <!-- Dining View -->
+    <section id="view-dining" class="hidden">
+      <div class="dining-summary">
+        <div>
+          <div style="font-weight:700;font-size:14.5px">점심 · 저녁 자유식 맛집</div>
+          <div class="opt-total-sub">구글 평점 4.5+ · 머무는 호텔·동선 기준 (2026-12-23 조회)</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div class="opt-total-main" id="diningPickedCount">0곳</div>
+          <div class="opt-total-sub">찜한 맛집</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="filter-row" id="diningFilters">
+          <button class="pill-btn active" data-dcountry="all">전체 9곳</button>
+          <button class="pill-btn" data-dcountry="kenya">케냐</button>
+          <button class="pill-btn" data-dcountry="tanzania">탄자니아</button>
+          <button class="pill-btn" data-dcountry="victoria">빅폴</button>
+          <button class="pill-btn" data-dcountry="namibia">나미비아</button>
+          <button class="pill-btn" data-dcountry="southafrica">남아공</button>
+        </div>
+      </div>
+      <div id="diningGrid"></div>
+      <div class="opt-notice">
+        * 세렝게티(5~6일차)·세스리엠(17일차)은 롯지 전식 포함이라 제외했어요.<br />
+        * 요일별 휴무와 영업시간은 2026년 12월 기준 Google Maps 정보이며, 방문 전 최신 운영 여부를 한 번 더 확인하세요.
+      </div>
     </section>
 
     <!-- Packing View -->
@@ -1681,11 +1855,198 @@
       renderPacking();
     }
 
+    const DINING_GROUPS = [
+      {
+        country: "kenya",
+        region: "🇰🇪 케냐 · 나이로비 (허브몰 점심 · 시내 저녁)",
+        days: "1~3일차 · 12/31(목)~1/2(토)",
+        hotel: "Best Western Plus Meridian Hotel",
+        meals: "1일차(자유) · 2일차 점심(허브몰) & 저녁 자유 · 3일차 저녁 자유",
+        places: [
+          { id: "nbo_phoenician", name: "Phoenician Gardens", rating: 4.7, reviews: 66, meal: "2일차 점심", price: "$$$", hours: "매일 11:00~22:00 (일 ~21:30)", desc: "허브몰 맞은편 · 정원 레스토랑 (지중해/그릴)", url: "https://maps.google.com/?cid=10585142589788991871" },
+          { id: "nbo_bushcayenne", name: "Bush Cayenne Restaurant, Karen", rating: 4.6, reviews: 247, meal: "2일차 점심", price: "$$$", hours: "매일 07:00~22:00", desc: "카렌 지역 인기 가든 다이닝", url: "https://maps.google.com/?cid=5289674810802528473" },
+          { id: "nbo_cafecassia", name: "Cafe Cassia", rating: 4.8, reviews: 846, meal: "2일차 점심", price: "$$$", hours: "목 07:30~21:30 / 금·토 ~22:30", desc: "카렌 · 현지인/여행객 모두 고평점", url: "https://maps.google.com/?cid=10710382465350390049" },
+          { id: "nbo_mawimbi", name: "Mawimbi Seafood Restaurant", rating: 4.6, reviews: 2024, meal: "저녁 추천", price: "$$$$", hours: "매일 11:00~24:00", desc: "Meridian 호텔 인근 · 대표 해산물 파인다이닝", url: "https://maps.google.com/?cid=7204548202783965967" },
+          { id: "nbo_tatu", name: "TATU RESTAURANT", rating: 4.7, reviews: 135, meal: "저녁 추천", price: "$$$$", hours: "매일 12:00~15:00 / 18:00~22:00", desc: "Fairmont Norfolk · 스테이크/파인다이닝", url: "https://maps.google.com/?cid=11684633830637486103" },
+          { id: "nbo_sayari", name: "Sayari All Day Dining", rating: 4.8, reviews: 369, meal: "저녁 추천", price: "$$", hours: "24시간 영업", desc: "Westlands · 늦은 저녁도 무난한 올데이 다이닝", url: "https://maps.google.com/?cid=10247476563137873376" }
+        ]
+      },
+      {
+        country: "tanzania",
+        region: "🇹🇿 탄자니아 · 아루샤",
+        days: "4일차 · 1/3(일)",
+        hotel: "Palace Hotel Arusha",
+        meals: "14:00 도착 후 자유 중식 · 저녁 자유",
+        places: [
+          { id: "aru_cafe", name: "Cafe Arusha", rating: 4.9, reviews: 511, meal: "점심·저녁", price: "$$", hours: "매일 08:00~22:00", desc: "Arusha Mall 3층 · 깔끔한 식사·디저트·커피", url: "https://maps.google.com/?cid=154051677082527665" },
+          { id: "aru_eatme", name: "Eat Me", rating: 4.8, reviews: 156, meal: "점심·저녁", price: "$$", hours: "일 12:00~22:00 (월 휴무)", desc: "4일차(일) 정상 영업 · 현지 인기 캐주얼", url: "https://maps.google.com/?cid=5992488685007035925" },
+          { id: "aru_rooftop", name: "The Rooftop", rating: 4.7, reviews: 234, meal: "저녁 추천", price: "·", hours: "매일 12:00~24:00", desc: "Gran Meliá Arusha · 루프탑 뷰 다이닝", url: "https://maps.google.com/?cid=4579358418587253228" },
+          { id: "aru_bonavista", name: "Bona Vista ~ The Rooftop", rating: 4.6, reviews: 37, meal: "점심·저녁", price: "$$", hours: "매일 06:30~22:30", desc: "Goliondoi Rd · 호텔 인근 루프탑", url: "https://maps.google.com/?cid=17069060042627013100" }
+        ]
+      },
+      {
+        country: "tanzania",
+        region: "🇹🇿 탄자니아 · 모시",
+        days: "7~8일차 · 1/6(수)~1/7(목)",
+        hotel: "Kibo Palace Hotel Moshi",
+        meals: "18:00 체크인·복귀 후 저녁 자유",
+        places: [
+          { id: "mos_neneu", name: "Neneu Restaurant", rating: 4.9, reviews: 78, meal: "저녁 추천", price: "·", hours: "매일 07:00~23:30", desc: "늦게까지 영업 · 고평점 로컬 다이닝", url: "https://maps.google.com/?cid=9985257369850166244" },
+          { id: "mos_mas", name: "MAS' Restaurant, Bar & Cafe", rating: 4.8, reviews: 51, meal: "저녁 추천", price: "$", hours: "매일 07:30~21:00", desc: "Aga Khan Rd · 가성비 좋고 조용한 분위기", url: "https://maps.google.com/?cid=15265328138690250309" },
+          { id: "mos_jackfruit", name: "Jackfruit Cafe", rating: 4.7, reviews: 476, meal: "저녁 추천", price: "$$", hours: "매일 11:00~20:00", desc: "리뷰 많은 인기 카페·레스토랑 (20시 마감 주의)", url: "https://maps.google.com/?cid=8190475770888396308" },
+          { id: "mos_delight", name: "Moshi Delight Restaurant", rating: 4.6, reviews: 273, meal: "저녁 추천", price: "$$", hours: "매일 08:00~21:30", desc: "피자·버거·아프리카 현지식 모두 가능", url: "https://maps.google.com/?cid=17486218781892093160" }
+        ]
+      },
+      {
+        country: "tanzania",
+        region: "🇹🇿 탄자니아 · 잔지바르 스톤타운",
+        days: "9~10일차 · 1/8(금)~1/9(토)",
+        hotel: "Golden Tulip Stonetown Boutique",
+        meals: "9일차 점심·야시장 저녁 자유 · 10일차 저녁 자유",
+        places: [
+          { id: "znz_outofafrika", name: "Out of Afrika", rating: 4.7, reviews: 1086, meal: "점심·저녁", price: "$$$", hours: "매일 08:00~23:30", desc: "Shangani · 해산물·현지식 인기 맛집", url: "https://maps.google.com/?cid=5873288124882743331" },
+          { id: "znz_5th", name: "The 5th Restaurant", rating: 4.7, reviews: 152, meal: "저녁 추천", price: "$$$", hours: "매일 08:00~23:00", desc: "Hurumzi St · 스톤타운 뷰 루프탑 레스토랑", url: "https://maps.google.com/?cid=14346169645251620592" },
+          { id: "znz_ctfm", name: "Cape Town Fish Market Zanzibar", rating: 4.5, reviews: 4281, meal: "점심·저녁", price: "·", hours: "매일 09:00~23:00", desc: "포로다니 야시장 바로 앞 · 스시·해산물 (리뷰 4,200+)", url: "https://maps.google.com/?cid=4875814686884215056" }
+        ]
+      },
+      {
+        country: "tanzania",
+        region: "🇹🇿 탄자니아 · 능위 해변",
+        days: "12일차 · 1/11(월)",
+        hotel: "Amaan Beach Bungalows",
+        meals: "12일차 저녁 자유 (11일차 석식 포함)",
+        places: [
+          { id: "nun_barakana", name: "BARAKANA Restaurant Nungwi", rating: 4.9, reviews: 323, meal: "저녁 추천", price: "$$", hours: "매일 11:30~22:00", desc: "평점 4.9 · 해산물·현지 요리 고평점", url: "https://maps.google.com/?cid=421924026414307356" },
+          { id: "nun_babazula", name: "Baba zula Restaurant", rating: 4.9, reviews: 222, meal: "저녁 추천", price: "$$$", hours: "월 12:00~22:00", desc: "평점 4.9 · 분위기 좋은 캐주얼 다이닝", url: "https://maps.google.com/?cid=11356474382319275443" },
+          { id: "nun_197", name: "197 Restaurant & Bar", rating: 4.8, reviews: 881, meal: "저녁 추천", price: "$$$", hours: "매일 10:00~22:00", desc: "리뷰 880+ · 능위 인기 레스토랑·바", url: "https://maps.google.com/?cid=9702905560368146000" },
+          { id: "nun_mahimahi", name: "MAHI MAHI Beach Bar & Restaurant", rating: 4.7, reviews: 544, meal: "저녁 추천", price: "$$$", hours: "월 07:30~23:30", desc: "해변 바로 앞 · 다음 날 새벽 비행 전 일찍 식사 추천", url: "https://maps.google.com/?cid=8647756445509823601" }
+        ]
+      },
+      {
+        country: "victoria",
+        region: "🇿🇼 짐바브웨 · 빅토리아 폭포",
+        days: "13~15일차 · 1/12(화)~1/14(목)",
+        hotel: "Victoria Falls Rainbow Hotel",
+        meals: "14일차 점심 자유 · 저녁 자유 (크루즈 미선택 시 13일차도 자유)",
+        places: [
+          { id: "vfa_baines", name: "Baines Restaurant", rating: 4.7, reviews: 425, meal: "점심·저녁", price: "$$", hours: "매일 10:00~21:00", desc: "Zambezi Dr · 뷰 좋은 인기 레스토랑", url: "https://maps.google.com/?cid=12465804235238349293" },
+          { id: "vfa_lookout", name: "The Lookout Cafe - Wild Horizons", rating: 4.6, reviews: 2519, meal: "14일차 점심", price: "$$", hours: "매일 08:00~21:30", desc: "바토카 협곡 절벽 뷰 · 폭포 관광 후 점심 명소", url: "https://maps.google.com/?cid=961489141335287238" },
+          { id: "vfa_social", name: "The Social Kitchen Victoria Falls", rating: 4.7, reviews: 181, meal: "점심·저녁", price: "$$", hours: "매일 07:00~20:30", desc: "브런치·건강식 · 깔끔한 분위기", url: "https://maps.google.com/?cid=10242101484111927346" },
+          { id: "vfa_zulu", name: "Zulu Bistro Bar", rating: 4.6, reviews: 306, meal: "저녁 추천", price: "$$", hours: "매일 10:00~22:00", desc: "시내 중심 · 저녁 22시까지 여유롭게 식사", url: "https://maps.google.com/?cid=7548551384008103659" },
+          { id: "vfa_3monkeys", name: "The Three Monkeys Restaurant & Bar", rating: 4.5, reviews: 2322, meal: "저녁 추천", price: "$$", hours: "매일 11:00~21:00", desc: "호텔 인근 대표 맛집 · 옛 기차역 분위기", url: "https://maps.google.com/?cid=13548521372432063435" }
+        ]
+      },
+      {
+        country: "namibia",
+        region: "🇳🇦 나미비아 · 빈트후크",
+        days: "16일차 · 1/15(금)",
+        hotel: "Town Lodge Windhoek, Namibia",
+        meals: "19:45 공항 도착 후 저녁 자유식",
+        places: [
+          { id: "wdh_stellenbosch", name: "The Stellenbosch Tasting Room", rating: 4.6, reviews: 97, meal: "저녁 추천", price: "$$", hours: "매일 07:00~22:00", desc: "와인 페어링·스테이크 (22시 마감)", url: "https://maps.google.com/?cid=4894147238176617318" },
+          { id: "wdh_skyview", name: "Sky View Restaurant & Wine Bar", rating: 4.6, reviews: 16, meal: "저녁 추천", price: "$$", hours: "금 08:00~22:30 (일 휴무)", desc: "16일차(금) 밤 영업 · 야경 와인바", url: "https://maps.google.com/?cid=4522431623795117386" }
+        ]
+      },
+      {
+        country: "namibia",
+        region: "🇳🇦 나미비아 · 스와코프문트",
+        days: "18~19일차 · 1/17(일)~1/18(월)",
+        hotel: "Hotel Schweizerhaus / Cafe Anton",
+        meals: "18·19일차 저녁 자유 (19일차 13시 이후 자유)",
+        places: [
+          { id: "swk_bluegrass", name: "BlueGrass", rating: 4.6, reviews: 1316, meal: "일·월 저녁", price: "$$", hours: "매일 11:00~22:00", desc: "일요일·월요일 모두 영업 · 리뷰 1,300+ 인기 맛집", url: "https://maps.google.com/?cid=10941115264111161510" },
+          { id: "swk_ankerplatz", name: "Ankerplatz Restaurant and wine bar", rating: 4.7, reviews: 610, meal: "19일차(월)만", price: "$$", hours: "월~목 11:00~22:00 (금~일 휴무)", desc: "18일차(일) 휴무 → 19일차(월) 방문 추천", url: "https://maps.google.com/?cid=3016985812292045525" },
+          { id: "swk_butcher", name: "Butcher Block Steakhouse, Swakopmund", rating: 4.6, reviews: 8, meal: "일·월 저녁", price: "$$", hours: "일·월 11:30~21:00", desc: "호텔 도보권 스테이크하우스", url: "https://maps.google.com/?cid=3071350908020331109" }
+        ]
+      },
+      {
+        country: "southafrica",
+        region: "🇿🇦 남아공 · 볼더스 비치 & 케이프타운 시내",
+        days: "20~22일차 · 1/19(화)~1/21(목)",
+        hotel: "ONOMO Hotel Cape Town – Inn On The Square",
+        meals: "21일차 점심(볼더스 비치) · 20~22일차 저녁 자유",
+        places: [
+          { id: "cpt_penguin", name: "The Peckish Penguin - Smash Burgers", rating: 5.0, reviews: 329, meal: "21일차 점심", price: "$", hours: "수 11:30~16:30 (금·토 휴무)", desc: "볼더스 비치 인근 · 평점 5.0 스매시버거", url: "https://maps.google.com/?cid=4850158378867220440" },
+          { id: "cpt_lighthouse", name: "The Lighthouse Cafe", rating: 4.6, reviews: 1518, meal: "21일차 점심", price: "$$", hours: "수 08:30~22:00 (금 휴무)", desc: "시몬스타운 · 펭귄 관람 후 점심 대표 맛집", url: "https://maps.google.com/?cid=5758671952899394320" },
+          { id: "cpt_belly", name: "Belly of the beast", rating: 4.8, reviews: 1264, meal: "저녁 추천", price: "$$$$", hours: "화~목 12:00~15:00 / 18:30~22:00", desc: "CBD 셰프 테이스팅 코스 (사전 예약 권장)", url: "https://maps.google.com/?cid=10483537045887296309" },
+          { id: "cpt_bare", name: "Bare", rating: 4.8, reviews: 122, meal: "저녁 추천", price: "$$", hours: "화~목 12:00~23:00 (월 휴무)", desc: "호텔 도보권 Shortmarket St · 세련된 비스트로", url: "https://maps.google.com/?cid=4559644546640385610" },
+          { id: "cpt_florentin", name: "Florentin", rating: 4.7, reviews: 395, meal: "저녁 추천", price: "$$", hours: "화~목 08:00~21:30 (금 휴무)", desc: "호텔 도보권 Loop St · 지중해풍 캐주얼", url: "https://maps.google.com/?cid=6361224888078429498" },
+          { id: "cpt_wes", name: "The Wes Bistro & Bar", rating: 4.6, reviews: 371, meal: "저녁 추천", price: "$$$", hours: "화~목 07:00~22:30", desc: "호텔 도보권 Shortmarket St · 클래식 비스트로", url: "https://maps.google.com/?cid=4594434304504854444" }
+        ]
+      }
+    ];
+
+    let activeDiningCountry = sessionStorage.getItem("af_dcountry") || "all";
+
+    function renderDining() {
+      const grid = document.getElementById("diningGrid");
+      if (!grid) return;
+      const groups = activeDiningCountry === "all"
+        ? DINING_GROUPS
+        : DINING_GROUPS.filter(g => g.country === activeDiningCountry);
+
+      let pickedCount = 0;
+      DINING_GROUPS.forEach(g => g.places.forEach(p => {
+        if (localStorage.getItem("food_pick_" + p.id) === "1") pickedCount++;
+      }));
+      document.getElementById("diningPickedCount").textContent = pickedCount + "곳";
+
+      grid.innerHTML = groups.map(g => `
+        <div class="dining-group">
+          <div class="dining-group-head">
+            <div class="dining-group-title">
+              <span>${g.region}</span>
+              <span class="stay-nights">${g.days}</span>
+            </div>
+            <div class="dining-group-meta">
+              숙소: <strong>${g.hotel}</strong><br />
+              자유식: ${g.meals}
+            </div>
+          </div>
+          <div class="board-grid">
+            ${g.places.map(p => {
+              const picked = localStorage.getItem("food_pick_" + p.id) === "1";
+              return `
+                <article class="dining-card ${picked ? "picked" : ""}">
+                  <div class="dining-card-top">
+                    <div class="dining-name">${p.name}</div>
+                    <span class="dining-rating">★ ${p.rating.toFixed(1)} (${p.reviews.toLocaleString()})</span>
+                  </div>
+                  <div class="dining-tags">
+                    <span class="dining-tag">${p.meal}</span>
+                    ${p.price && p.price !== "·" ? `<span class="dining-tag">${p.price}</span>` : ""}
+                    <span class="dining-tag">${p.hours}</span>
+                  </div>
+                  <div class="dining-desc">${p.desc}</div>
+                  <div class="dining-foot">
+                    <a class="dining-map-link" href="${p.url}" target="_blank" rel="noopener">Google 지도 열기 →</a>
+                    <button class="dining-fav-btn ${picked ? "picked" : ""}" data-food-id="${p.id}">${picked ? "★ 찜됨" : "☆ 찜"}</button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".dining-fav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = "food_pick_" + btn.dataset.foodId;
+          if (localStorage.getItem(key) === "1") {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, "1");
+          }
+          renderDining();
+        });
+      });
+    }
+
     function switchTab(tab) {
       activeTab = tab;
       sessionStorage.setItem("afp_tab", tab);
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      ["schedule", "optional", "flights", "stays", "packing"].forEach(name => {
+      ["schedule", "optional", "flights", "stays", "dining", "packing"].forEach(name => {
         document.getElementById("view-" + name).classList.toggle("hidden", name !== tab);
       });
       document.getElementById("routeRail").classList.toggle("hidden", tab !== "schedule");
@@ -1701,18 +2062,28 @@
         renderDays();
       });
     });
-    document.querySelectorAll(".pill-btn").forEach(p => {
+    document.querySelectorAll(".pill-btn[data-kind]").forEach(p => {
       p.classList.toggle("active", p.dataset.kind === activeKind);
       p.addEventListener("click", () => {
         activeKind = p.dataset.kind;
         sessionStorage.setItem("afp_kind", activeKind);
-        document.querySelectorAll(".pill-btn").forEach(x => x.classList.toggle("active", x.dataset.kind === activeKind));
+        document.querySelectorAll(".pill-btn[data-kind]").forEach(x => x.classList.toggle("active", x.dataset.kind === activeKind));
         renderDays();
       });
     });
 
     document.getElementById("addPackBtn").addEventListener("click", addCustomPack);
     document.getElementById("newPackInput").addEventListener("keydown", (e) => { if (e.key === "Enter") addCustomPack(); });
+
+    document.querySelectorAll("#diningFilters .pill-btn").forEach(p => {
+      p.classList.toggle("active", p.dataset.dcountry === activeDiningCountry);
+      p.addEventListener("click", () => {
+        activeDiningCountry = p.dataset.dcountry;
+        sessionStorage.setItem("af_dcountry", activeDiningCountry);
+        document.querySelectorAll("#diningFilters .pill-btn").forEach(x => x.classList.toggle("active", x.dataset.dcountry === activeDiningCountry));
+        renderDining();
+      });
+    });
 
     initFlightForm();
     updateDday();
@@ -1721,6 +2092,7 @@
     renderOptionalTours();
     renderDomFlights();
     renderStays();
+    renderDining();
     renderPacking();
   </script>
 </body>
