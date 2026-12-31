@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>아프리카 3기 일정 보드</title>
+  <style>
+    /*
+     * Three things this page could be:
+     * 1. A savannah explorer's field board laid out in warm sun-baked sand (#EFE6D5) with acacia-wood ink (#2A2118), terracotta trail markers (#C4552D), and river-teal flight lines (#2B6B78).
+     * 2. A dark navy passport wallet holding paper boarding passes and baggage tags.
+     * 3. A stack of golden sunset postcards from Serengeti and Namib.
+     *
+     * Chosen: #1 — A savannah explorer's field board for the 24-day YOLOGO Africa 3rd trip (2026.12.31 - 2027.01.23).
+     * Ground: Warm sun-baked savannah sand (#EFE6D5) in light mode, night-safari campfire earth (#17130F) in dark mode.
+     * Layout: Top expedition banner with D-Day and 7-country route rail, segmented board switcher (일정 / 항공편 / 숙소 / 준비물), and a responsive single-column phone / two-column wide layout where each day card expands in place with personal notes and completion state.
+     */
+
+    :root {
+      --bg: #EFE6D5;
+      --bg-elevated: #F8F2E7;
+      --bg-inset: #E4D8C1;
+      --bg-hover: #EDE2CE;
+      --ink: #2A2118;
+      --ink-muted: #675847;
+      --ink-subtle: #857460;
+      --line: rgba(42, 33, 24, 0.14);
+      --line-strong: rgba(42, 33, 24, 0.26);
+      --accent: #B84A24;
+      --accent-ink: #FFF9F3;
+      --accent-soft: rgba(184, 74, 36, 0.12);
+      --olive: #445E43;
+      --olive-soft: rgba(68, 94, 67, 0.13);
+      --river: #235E6B;
+      --river-soft: rgba(35, 94, 107, 0.12);
+      --amber: #A66518;
+      --amber-soft: rgba(166, 101, 24, 0.14);
+      --shadow: 0 2px 10px rgba(42, 33, 24, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-display: 'Do Hyeon', 'Pretendard', sans-serif;
+      --font-body: 'Pretendard', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17130F;
+        --bg-elevated: #231D17;
+        --bg-inset: #110E0B;
+        --bg-hover: #2C251D;
+        --ink: #F3EAD8;
+        --ink-muted: #C2B39C;
+        --ink-subtle: #968772;
+        --line: rgba(243, 234, 216, 0.13);
+        --line-strong: rgba(243, 234, 216, 0.25);
+        --accent: #E07046;
+        --accent-ink: #17130F;
+        --accent-soft: rgba(224, 112, 70, 0.18);
+        --olive: #82A87F;
+        --olive-soft: rgba(130, 168, 127, 0.16);
+        --river: #6FB5C4;
+        --river-soft: rgba(111, 181, 196, 0.16);
+        --amber: #E4A24A;
+        --amber-soft: rgba(228, 162, 74, 0.17);
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100%;
+    }
+
+    body {
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    .glyph {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Expedition Header */
+    .hero {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-title-group {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 5.8vw, 26px);
+      line-height: 1.2;
+      margin: 0 0 6px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+
+    .hero-break {
+      display: inline;
+    }
+
+    @media (min-width: 520px) {
+      .hero-break {
+        display: none;
+      }
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dday-badge {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      min-width: 72px;
+    }
+
+    .dday-sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.9;
+      margin-top: 1px;
+    }
+
+    /* Route Rail */
+    .route-rail {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0 4px;
+      margin-top: 12px;
+      border-top: 1px dashed var(--line);
+      scrollbar-width: none;
+    }
+    .route-rail::-webkit-scrollbar { display: none; }
+
+    .route-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .route-chip:active { transform: scale(0.97); }
+    .route-chip.active {
+      background: var(--ink);
+      color: var(--bg-elevated);
+      border-color: var(--ink);
+    }
+
+    .route-days {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.78;
+    }
+
+    /* Main Tabs */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 3px;
+      background: var(--bg-inset);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 2px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:active { transform: scale(0.98); }
+    .tab-btn.active {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      min-width: 0;
+      flex: 1;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .pill-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .progress-summary {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Day Cards Grid */
+    .board-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 780px) {
+      .board-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+      }
+      .board-grid.single-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .day-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .day-card.is-today {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow);
+    }
+
+    .day-card.is-done {
+      opacity: 0.78;
+    }
+
+    .day-head {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      width: 100%;
+    }
+
+    .day-toggle {
+      flex: 1;
+      min-width: 0;
+      min-height: 64px;
+      background: transparent;
+      border: none;
+      padding: 13px 10px 13px 14px;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .day-num-box {
+      flex-shrink: 0;
+      width: 54px;
+      padding: 6px 4px;
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      text-align: center;
+    }
+
+    .day-card.is-today .day-num-box {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .day-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 1.1;
+    }
+
+    .day-date {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .day-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .day-city-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .day-city {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tag-flight { background: var(--river-soft); color: var(--river); }
+    .tag-safari { background: var(--olive-soft); color: var(--olive); }
+    .tag-alert { background: var(--amber-soft); color: var(--amber); }
+    .tag-optional { background: var(--accent-soft); color: var(--accent); }
+
+    .opt-inline-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-right: 5px;
+      vertical-align: 1px;
+    }
+
+    /* Optional Tours Board */
+    .opt-summary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .opt-total-main {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .opt-total-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .opt-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow);
+    }
+
+    .opt-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .opt-card.selected .opt-check {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .opt-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .opt-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .opt-name {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    .opt-price {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .opt-region {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .opt-note {
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .opt-notice {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .day-title {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-done-btn {
+      flex-shrink: 0;
+      width: 50px;
+      min-height: 44px;
+      border: none;
+      border-left: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-subtle);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-done-btn.checked {
+      color: var(--olive);
+      background: var(--olive-soft);
+    }
+
+    .day-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .day-card.open .day-body {
+      display: block;
+    }
+
+    .day-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      min-width: 0;
+    }
+
+    .meta-label {
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      font-weight: 600;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .meta-val {
+      font-weight: 600;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .timeline-list {
+      list-style: none;
+      margin: 10px 0 12px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .timeline-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .alert-box {
+      background: var(--amber-soft);
+      border: 1px solid rgba(166, 101, 24, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .note-area {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      resize: vertical;
+    }
+
+    .note-area:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .day-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .prompt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-inset);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+    }
+
+    .prompt-link:active { transform: scale(0.98); }
+
+    /* Flights View */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 400;
+      margin: 6px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flight-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .flight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .flight-date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--river);
+    }
+
+    .flight-route {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .airport-code {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .airport-time {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .airport-name {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .flight-arrow {
+      text-align: center;
+      color: var(--ink-subtle);
+      font-size: 12px;
+    }
+
+    .flight-foot {
+      border-top: 1px dashed var(--line);
+      padding-top: 9px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    /* Stays View */
+    .stay-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stay-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stay-region {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .stay-nights {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--olive-soft);
+      color: var(--olive);
+    }
+
+    .stay-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .stay-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Visa Summary in Packing View */
+    .visa-summary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .visa-summary-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .visa-summary-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .visa-badge-pre {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(196, 86, 62, 0.12);
+      color: #b5452e;
+      white-space: nowrap;
+    }
+
+    .visa-badge-local {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--olive-soft);
+      color: var(--olive);
+      white-space: nowrap;
+    }
+
+    .visa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--olive);
+      text-decoration: underline;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .visa-badge-pre {
+        background: rgba(235, 118, 92, 0.18);
+        color: #f4957f;
+      }
+    }
+
+    /* Packing View */
+    .pack-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .pack-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .pack-item:last-child { border-bottom: none; }
+
+    .pack-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent-ink);
+    }
+
+    .pack-item.checked .pack-box {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+    }
+
+    .pack-item.checked .pack-label {
+      text-decoration: line-through;
+      color: var(--ink-subtle);
+    }
+
+    .pack-label {
+      flex: 1;
+      font-size: 14.5px;
+    }
+
+    .pack-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .add-input {
+      flex: 1;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+    }
+
+    .add-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .del-btn {
+      min-width: 36px;
+      min-height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--ink-subtle);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bottom-ask {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Dining View */
+    .dining-summary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dining-group {
+      margin-bottom: 20px;
+    }
+
+    .dining-group-head {
+      background: var(--bg-inset);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .dining-group-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dining-group-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .dining-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+
+    .dining-card.picked {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .dining-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dining-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .dining-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--bg-inset);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dining-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .dining-tag {
+      background: var(--bg-inset);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .dining-tag.korean {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .dining-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .dining-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .dining-map-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .dining-fav-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-inset);
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dining-fav-btn.picked {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="./index.html" class="offline-home-link" style="margin:0 0 10px;display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:rgba(127,127,127,.18);color:inherit;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,'Pretendard',sans-serif;text-decoration:none;width:max-content;-webkit-tap-highlight-color:transparent">← 오프라인 홈</a>
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-title-group">
+          <h1 class="hero-title">아프리카 3기<br class="hero-break" /> 24일 일정 보드</h1>
+          <div class="hero-meta">
+            <span>
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+              2026.12.31 — 2027.01.23
+            </span>
+            <span>
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+              7개국 · 23박 24일
+            </span>
+          </div>
+        </div>
+        <div class="dday-badge" id="ddayBadge">
+          <span id="ddayMain">D-Day</span>
+          <span class="dday-sub" id="ddaySub">출발 전</span>
+        </div>
+      </div>
+
+      <div class="route-rail" id="routeRail" aria-label="국가별 구간 필터">
+        <button class="route-chip active" data-country="all">전체 <span class="route-days">1~24일</span></button>
+        <button class="route-chip" data-country="kenya">🇰🇪 케냐 <span class="route-days">1~4일</span></button>
+        <button class="route-chip" data-country="tanzania">🇹🇿 탄자니아 <span class="route-days">4~12일</span></button>
+        <button class="route-chip" data-country="victoria">🇿🇼 빅폴·초베 <span class="route-days">13~16일</span></button>
+        <button class="route-chip" data-country="namibia">🇳🇦 나미비아 <span class="route-days">16~20일</span></button>
+        <button class="route-chip" data-country="southafrica">🇿🇦 남아공 <span class="route-days">20~24일</span></button>
+      </div>
+    </header>
+
+    <nav class="tabs-bar" aria-label="보드 화면 전환">
+      <button class="tab-btn active" data-tab="schedule">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>일정
+      </button>
+      <button class="tab-btn" data-tab="optional">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-tag"></use></svg>선택
+      </button>
+      <button class="tab-btn" data-tab="flights">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-plane"></use></svg>항공
+      </button>
+      <button class="tab-btn" data-tab="stays">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-bed"></use></svg>숙소
+      </button>
+      <button class="tab-btn" data-tab="dining">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>맛집
+      </button>
+      <button class="tab-btn" data-tab="packing">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>준비
+      </button>
+    </nav>
+
+    <!-- Schedule View -->
+    <section id="view-schedule">
+      <div class="toolbar">
+        <div class="filter-row">
+          <button class="pill-btn active" data-kind="all">모두 보기</button>
+          <button class="pill-btn" data-kind="optional">선택투어</button>
+          <button class="pill-btn" data-kind="flight">항공 이동</button>
+          <button class="pill-btn" data-kind="safari">사파리·사막</button>
+          <button class="pill-btn" data-kind="undone">남은 일정</button>
+        </div>
+        <div class="progress-summary" id="progressText">0 / 24일 완료</div>
+      </div>
+      <div class="board-grid" id="daysGrid"></div>
+    </section>
+
+    <!-- Optional Tours Price Board View -->
+    <section id="view-optional" class="hidden">
+      <div class="opt-summary">
+        <div>
+          <div style="font-weight:700;font-size:14.5px">선택투어 예산 계산기</div>
+          <div class="opt-total-sub" id="optSummarySub">원하는 투어를 탭하면 달러 합계를 계산해 드려요</div>
+        </div>
+        <div style="text-align:right">
+          <div class="opt-total-main" id="optTotalMain">$0</div>
+          <div class="opt-total-sub" id="optTotalBuffer">여유분 20% 포함 $0</div>
+        </div>
+      </div>
+      <div class="board-grid" id="optionalGrid"></div>
+      <div class="opt-notice">
+        * 현지 금액은 시기에 따라 차이가 있을 수 있습니다.<br />
+        * 희망하시는 선택 투어 기준으로 총 금액의 약 20% 정도 여유분을 함께 준비하시는 것을 권장합니다.
+      </div>
+    </section>
+
+    <!-- Flights View -->
+    <section id="view-flights" class="hidden">
+      <div class="opt-notice" style="margin-bottom:16px">
+        ※ ANA 마일리지 회원번호·예약번호 등 개인 정보는 공개용 페이지에 넣지 않았어요. 개인 미니앱에서 확인하세요.
+      </div>
+
+      <h2 class="section-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-plane"></use></svg>
+        개인 국제선 (비즈니스 예약 완료)
+      </h2>
+      <div class="board-grid" id="intlFlightsGrid"></div>
+
+      <h2 class="section-title" style="margin-top: 20px;">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+        현지 국내선 4편 (수하물·변경 반영)
+      </h2>
+      <div class="board-grid" id="domFlightsGrid"></div>
+    </section>
+
+    <!-- Stays View -->
+    <section id="view-stays" class="hidden">
+      <div class="toolbar">
+        <div class="progress-summary">총 11곳 · 23박 (전 숙소 조식 포함 · 2인 1실)</div>
+      </div>
+      <div class="board-grid" id="staysGrid"></div>
+    </section>
+
+    <!-- Dining View -->
+    <section id="view-dining" class="hidden">
+      <div class="dining-summary">
+        <div>
+          <div style="font-weight:700;font-size:14.5px">점심 · 저녁 자유식 맛집</div>
+          <div class="opt-total-sub">구글 평점 4.5+ · 한식당 11곳 포함 (2026-12-27 갱신)</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div class="opt-total-main" id="diningPickedCount">0곳</div>
+          <div class="opt-total-sub">찜한 맛집</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="filter-row" id="diningFilters">
+          <button class="pill-btn active" data-dcountry="all">전체 9곳</button>
+          <button class="pill-btn" data-dcountry="korean">한식만</button>
+          <button class="pill-btn" data-dcountry="kenya">케냐</button>
+          <button class="pill-btn" data-dcountry="tanzania">탄자니아</button>
+          <button class="pill-btn" data-dcountry="victoria">빅폴</button>
+          <button class="pill-btn" data-dcountry="namibia">나미비아</button>
+          <button class="pill-btn" data-dcountry="southafrica">남아공</button>
+        </div>
+      </div>
+      <div id="diningGrid"></div>
+      <div id="staticDiningLinks" hidden>
+        <a class="dining-map-link" data-food-link="nbo_phoenician" href="https://www.google.com/maps/search/?api=1&query=Phoenician+Gardens+Nairobi%2C+Kenya" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nbo_bushcayenne" href="https://www.google.com/maps/search/?api=1&query=Bush+Cayenne+Restaurant%2C+Karen+Nairobi%2C+Kenya" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nbo_cafecassia" href="https://www.google.com/maps/search/?api=1&query=Cafe+Cassia+Nairobi%2C+Kenya" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nbo_mawimbi" href="https://www.google.com/maps/search/?api=1&query=Mawimbi+Seafood+Restaurant+Nairobi%2C+Kenya" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nbo_tatu" href="https://www.google.com/maps/search/?api=1&query=TATU+RESTAURANT+Nairobi%2C+Kenya" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nbo_sayari" href="https://www.google.com/maps/search/?api=1&query=Sayari+All+Day+Dining+Nairobi%2C+Kenya" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="aru_cafe" href="https://www.google.com/maps/search/?api=1&query=Cafe+Arusha+Arusha%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="aru_eatme" href="https://www.google.com/maps/search/?api=1&query=Eat+Me+Arusha%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="aru_rooftop" href="https://www.google.com/maps/search/?api=1&query=The+Rooftop+Arusha%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="aru_bonavista" href="https://www.google.com/maps/search/?api=1&query=Bona+Vista+~+The+Rooftop+Arusha%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="mos_neneu" href="https://www.google.com/maps/search/?api=1&query=Neneu+Restaurant+Moshi%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="mos_mas" href="https://www.google.com/maps/search/?api=1&query=MAS%27+Restaurant%2C+Bar+%26+Cafe+Moshi%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="mos_jackfruit" href="https://www.google.com/maps/search/?api=1&query=Jackfruit+Cafe+Moshi%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="mos_delight" href="https://www.google.com/maps/search/?api=1&query=Moshi+Delight+Restaurant+Moshi%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="znz_outofafrika" href="https://www.google.com/maps/search/?api=1&query=Out+of+Afrika+Stone+Town%2C+Zanzibar%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="znz_5th" href="https://www.google.com/maps/search/?api=1&query=The+5th+Restaurant+Stone+Town%2C+Zanzibar%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="znz_ctfm" href="https://www.google.com/maps/search/?api=1&query=Cape+Town+Fish+Market+Zanzibar+Stone+Town%2C+Zanzibar%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nun_barakana" href="https://www.google.com/maps/search/?api=1&query=BARAKANA+Restaurant+Nungwi+Nungwi%2C+Zanzibar%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nun_babazula" href="https://www.google.com/maps/search/?api=1&query=Baba+zula+Restaurant+Nungwi%2C+Zanzibar%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nun_197" href="https://www.google.com/maps/search/?api=1&query=197+Restaurant+%26+Bar+Nungwi%2C+Zanzibar%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nun_mahimahi" href="https://www.google.com/maps/search/?api=1&query=MAHI+MAHI+Beach+Bar+%26+Restaurant+Nungwi%2C+Zanzibar%2C+Tanzania" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="vfa_baines" href="https://www.google.com/maps/search/?api=1&query=Baines+Restaurant+Victoria+Falls%2C+Zimbabwe" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="vfa_lookout" href="https://www.google.com/maps/search/?api=1&query=The+Lookout+Cafe+-+Wild+Horizons+Victoria+Falls%2C+Zimbabwe" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="vfa_social" href="https://www.google.com/maps/search/?api=1&query=The+Social+Kitchen+Victoria+Falls+Victoria+Falls%2C+Zimbabwe" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="vfa_zulu" href="https://www.google.com/maps/search/?api=1&query=Zulu+Bistro+Bar+Victoria+Falls%2C+Zimbabwe" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="vfa_3monkeys" href="https://www.google.com/maps/search/?api=1&query=The+Three+Monkeys+Restaurant+%26+Bar+Victoria+Falls%2C+Zimbabwe" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="wdh_stellenbosch" href="https://www.google.com/maps/search/?api=1&query=The+Stellenbosch+Tasting+Room+Windhoek%2C+Namibia" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="wdh_skyview" href="https://www.google.com/maps/search/?api=1&query=Sky+View+Restaurant+%26+Wine+Bar+Windhoek%2C+Namibia" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="swk_bluegrass" href="https://www.google.com/maps/search/?api=1&query=BlueGrass+Swakopmund%2C+Namibia" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="swk_ankerplatz" href="https://www.google.com/maps/search/?api=1&query=Ankerplatz+Restaurant+and+wine+bar+Swakopmund%2C+Namibia" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="swk_butcher" href="https://www.google.com/maps/search/?api=1&query=Butcher+Block+Steakhouse%2C+Swakopmund+Swakopmund%2C+Namibia" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="cpt_penguin" href="https://www.google.com/maps/search/?api=1&query=The+Peckish+Penguin+-+Smash+Burgers+Cape+Town%2C+South+Africa" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="cpt_lighthouse" href="https://www.google.com/maps/search/?api=1&query=The+Lighthouse+Cafe+Cape+Town%2C+South+Africa" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="cpt_belly" href="https://www.google.com/maps/search/?api=1&query=Belly+of+the+beast+Cape+Town%2C+South+Africa" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="cpt_bare" href="https://www.google.com/maps/search/?api=1&query=Bare+Cape+Town%2C+South+Africa" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="cpt_florentin" href="https://www.google.com/maps/search/?api=1&query=Florentin+Cape+Town%2C+South+Africa" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="cpt_wes" href="https://www.google.com/maps/search/?api=1&query=The+Wes+Bistro+%26+Bar+Cape+Town%2C+South+Africa" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nbo_koreagarden" href="https://maps.google.com/?cid=9946562757871505319&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="nbo_ain" href="https://maps.google.com/?cid=11085506588021418848&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="aru_siku" href="https://maps.google.com/?cid=10700474973143638407&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="mos_jays" href="https://maps.google.com/?cid=15772205988221035012&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="znz_jibbap" href="https://maps.google.com/?cid=7543685012444896531&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="znz_yeoyum" href="https://maps.google.com/?cid=12739810567019212720&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="wdh_seoulfood" href="https://maps.google.com/?cid=8208664662291836274&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="cpt_minari" href="https://maps.google.com/?cid=11915642566695008061&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="cpt_maru" href="https://maps.google.com/?cid=14701186289275887941&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="cpt_seoulpocha" href="https://maps.google.com/?cid=8175052641088663462&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+        <a class="dining-map-link" data-food-link="cpt_seongbuk" href="https://maps.google.com/?cid=4563515499660426176&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Google 지도 열기 →</a>
+      </div>
+      <div class="opt-notice">
+        * 세렝게티(5~6일차)·세스리엠(17일차)은 롯지 전식 포함이라 제외했어요.<br />
+        * 빅폴·리빙스톤, 능위에는 한식당이 없고, 스와코프문트 Seoul Food는 영구 폐업 상태예요.<br />
+        * 요일별 휴무와 영업시간은 2026년 12월 기준 Google Maps 정보이며, 방문 전 최신 운영 여부를 한 번 더 확인하세요.
+      </div>
+    </section>
+
+    <!-- Packing View -->
+    <section id="view-packing" class="hidden">
+      <h2 class="section-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
+        국가별 비자 · 의무보험
+      </h2>
+      <div class="visa-summary">
+        <div class="visa-summary-title">케냐만 사전 신청(eTA + 의무보험) · 나머지는 현지 진행</div>
+        <div class="visa-summary-sub">
+          한국 여권 1인 합계: <strong>사전 USD 74.50~(약 100,400원~)</strong> + <strong>현지 USD 144(약 194,100원)</strong> + <strong>나미비아 NAD 1,600~2,000(약 120,000~150,100원)</strong> → 총 <strong>약 41.5~44.5만 원</strong><br />
+          <span style="font-size:12px">※ 환율 기준: 2026-12-23 (1 USD ≈ 1,348원 · 1 NAD ≈ 75원), 미국 여권은 탄자니아 +USD 50(약 +67,400원)</span>
+        </div>
+      </div>
+      <div class="board-grid" style="margin-bottom: 20px;">
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇰🇪 케냐 · eTA + 의무보험</span>
+            <span class="visa-badge-pre">사전 신청 필수</span>
+          </div>
+          <div class="stay-name">eTA USD 30~(약 40,400원~) + 의무보험 USD 44.50(약 60,000원)</div>
+          <div class="stay-sub">한·미 여권 모두 출국 1~2주 전 온라인 개별 신청(심사 약 3영업일). <strong>의무 여행자 의료보험(eCitizen/Minet) 가입 필수</strong>(기존 여행자보험 대체 불가, 기본 보험료 약 USD 44 · 결제 수수료 포함 1인 약 USD 44.50~52, 90일 보장). 승인서·보험증명서 모바일 저장 + 출력본 권장.</div>
+          <a class="visa-link" href="https://etakenya.go.ke/">케냐 eTA 공식 사이트 열기 ↗</a>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇹🇿 탄자니아 · 도착비자 + NIC 보험</span>
+            <span class="visa-badge-local">현지 진행</span>
+          </div>
+          <div class="stay-name">비자 USD 50 (약 67,400원) · 보험 USD 44 (약 59,300원)</div>
+          <div class="stay-sub">육로 국경 도착비자(미국 여권 복수 USD 100 / 약 134,800원). USD 현금 권장(카드 수수료). NIC 의무보험은 여행사 사전 가입 후 증명서 배포, 현지에서 인솔자에게 정산(본토·잔지바르 통합).</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇿🇲🇿🇼 잠비아·짐바브웨 · KAZA 유니비자</span>
+            <span class="visa-badge-local">현지 진행</span>
+          </div>
+          <div class="stay-name">1인 USD 50 (약 67,400원) · USD 현금 권장</div>
+          <div class="stay-sub">최대 30일 양국 복수 왕래 통합비자(한·미 여권 동일). 여권(6개월+, 빈 사증 페이지), 입출국·숙소 정보 준비.</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇳🇦 나미비아 · 도착비자</span>
+            <span class="visa-badge-local">현지 진행</span>
+          </div>
+          <div class="stay-name">NAD 1,600~2,000 (약 USD 90 / 약 120,000~150,100원)</div>
+          <div class="stay-sub">빈트후크 공항 도착비자 구매(한·미 여권 동일, 카드 결제). 여권 유효기간 6개월+ 및 <strong>빈 사증 페이지 3면 이상</strong> 필수.</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
+        트래블로그 카드 · 무료 ATM
+      </h2>
+      <div class="visa-summary">
+        <div class="visa-summary-title">하나카드 자체 수수료 면제 · 현지 기기 이용료(Surcharge)는 별도</div>
+        <div class="visa-summary-sub">
+          해외인출 수수료(건당 $3 / 약 4,000원)·국제브랜드 수수료(1%) 면제. 카드 브랜드는 <strong>Mastercard/UnionPay</strong>라 Visa 전용 무료 ATM은 이용 불가.<br />
+          직접 충전 통화: <strong>KES · TZS · ZAR · USD</strong> 4종 (환율 기준 2026-12-24)
+        </div>
+      </div>
+      <div class="board-grid" style="margin-bottom: 20px;">
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇰🇪 케냐</span>
+            <span class="visa-badge-pre">무료 ATM 있음</span>
+          </div>
+          <div class="stay-name">Ecobank · Co-Operative · DTB · I&amp;M · GT Bank</div>
+          <div class="stay-sub">현지 ATM 기기 이용료 없이 인출 가능. 쇼핑몰·은행 지점 안쪽 기기만 이용하세요.</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇹🇿 탄자니아</span>
+            <span class="visa-badge-pre">무료 ATM 있음</span>
+          </div>
+          <div class="stay-name">Ecobank</div>
+          <div class="stay-sub">기기 이용료 무료. <strong>Stanbic Bank는 Mastercard 불가</strong>라 피하세요.</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇿🇲 잠비아</span>
+            <span class="visa-badge-pre">무료 ATM 있음</span>
+          </div>
+          <div class="stay-name">Ecobank</div>
+          <div class="stay-sub">기기 이용료 무료. FNB · Atlasmara · Access는 Visa 전용이라 트래블로그 불가.</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇿🇼 짐바브웨 · 🇳🇦 나미비아 · 🇿🇦 남아공</span>
+            <span class="visa-badge-local">무료 ATM 없음</span>
+          </div>
+          <div class="stay-name">남아공 건당 50~75 ZAR (약 3,800~5,600원)</div>
+          <div class="stay-sub">3개국 모두 현지 기기 이용료가 붙어요. 남아공은 <strong>Standard Bank · FNB</strong>가 상대적으로 저렴하니 한 번에 필요한 만큼 인출하세요.</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
+        국가별 택시 호출 앱
+      </h2>
+      <div class="visa-summary">
+        <div class="visa-summary-title">출국 전 설치: Uber · Bolt · Yango (3개)</div>
+        <div class="visa-summary-sub">우버는 케냐·남아공에서만 운영해요. 미터기가 없는 일반 택시는 탑승 전 요금을 합의하고 내리세요.</div>
+      </div>
+      <div class="stay-grid">
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇰🇪 케냐 · 🇿🇦 남아공</span>
+            <span class="visa-badge-pre">Uber</span>
+          </div>
+          <div class="stay-name">나이로비 · 케이프타운</div>
+          <div class="stay-sub">Uber 정상 운영. 카드 결제 가능하며 공항·시내 이동 모두 가장 편해요.</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇹🇿 탄자니아</span>
+            <span class="visa-badge-local">Bolt</span>
+          </div>
+          <div class="stay-name">아루샤 · 잔지바르</div>
+          <div class="stay-sub">우버는 2026-01-30 철수. 킬리만자로 공항 픽업 구역 미지정·잔지바르 관광객 탑승 허가 주의.</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇳🇦 나미비아 · 🇿🇲 잠비아</span>
+            <span class="visa-badge-pre">Yango</span>
+          </div>
+          <div class="stay-name">빈트후크 · 스와코프문트 · 리빙스톤</div>
+          <div class="stay-sub">백업 <strong>inDrive</strong>(나미비아는 LEFA도 가능). 사막 지역 호출 불가. 리빙스톤 일반 택시 시내 $5 이하(약 6,700원)·공항/국경 $5~10(약 6,700~13,400원).</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">🇿🇼 짐바브웨 · 🇧🇼 보츠와나</span>
+            <span class="visa-badge-local">앱 비추천 / 없음</span>
+          </div>
+          <div class="stay-name">빅토리아폴스 · 초베</div>
+          <div class="stay-sub">빅폴은 우버 미운영(inDrive 기사 적음·현금 위주) → <strong>호텔 셔틀·사전 합의 택시</strong>($3~5, 약 4,000~6,700원). 국경은 파란 공식 택시 이용, 보츠와나는 투어·롯지 셔틀.</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+        준비물 체크리스트
+      </h2>
+      <div class="add-row">
+        <input class="add-input" id="newPackInput" type="text" placeholder="챙길 물건 추가 (예: 망원경, 상비약)" />
+        <button class="add-btn" id="addPackBtn" type="button">추가</button>
+      </div>
+      <div class="pack-card" id="packingList"></div>
+      <div class="bottom-ask">
+        <a class="prompt-link" href="prompt:아프리카 3기 12월 말~1월 현지 날씨랑 옷차림 정리해 줘">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-sun"></use></svg>
+          현지 날씨·옷차림 물어보기
+        </a>
+        <a class="prompt-link" href="prompt:알리에서 주문한 남아공 플러그 택배 지금 어디까지 왔는지 알려줘">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
+          플러그 택배 확인하기
+        </a>
+      </div>
+    </section>
+
+    <p class="offline-meta" style="margin:16px 4px 4px;font-size:12px;line-height:1.55;color:var(--ink-subtle);text-align:center;">
+      오프라인 사본 · 2026-12-31 내보내기 · 일정 2026.12.31 — 2027.01.23 · 원본: 아프리카 3기 일정 보드 (체크·메모는 이 브라우저에 저장)
+    </p>
+
+    <div id="staticDayAsks" hidden>
+      <a class="prompt-link" data-day-ask="1" href="prompt:아프리카 1일차(12/31(목) 인천 → 나이로비) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="2" href="prompt:아프리카 2일차(1/1(금) 나이로비) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="3" href="prompt:아프리카 3일차(1/2(토) 나이바샤) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="4" href="prompt:아프리카 4일차(1/3(일) 나이로비 → 아루샤) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="5" href="prompt:아프리카 5일차(1/4(월) 아루샤 → 세렝게티) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="6" href="prompt:아프리카 6일차(1/5(화) 응고롱고로 · 세렝게티) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="7" href="prompt:아프리카 7일차(1/6(수) 응고롱고로 → 모시) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="8" href="prompt:아프리카 8일차(1/7(목) 모시) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="9" href="prompt:아프리카 9일차(1/8(금) 모시 → 잔지바르) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="10" href="prompt:아프리카 10일차(1/9(토) 잔지바르) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="11" href="prompt:아프리카 11일차(1/10(일) 잔지바르 → 능위) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="12" href="prompt:아프리카 12일차(1/11(월) 능위 해변) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="13" href="prompt:아프리카 13일차(1/12(화) 잔지바르 → 빅토리아 폭포) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="14" href="prompt:아프리카 14일차(1/13(수) 빅토리아 폭포) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="15" href="prompt:아프리카 15일차(1/14(목) 보츠와나 초베 국립공원) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="16" href="prompt:아프리카 16일차(1/15(금) 빅토리아 폭포 → 빈트후크) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="17" href="prompt:아프리카 17일차(1/16(토) 빈트후크 → 세스리엠) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="18" href="prompt:아프리카 18일차(1/17(일) 세스리엠 → 스와코프문트) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="19" href="prompt:아프리카 19일차(1/18(월) 스와코프문트) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="20" href="prompt:아프리카 20일차(1/19(화) 월비스베이 → 케이프타운) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="21" href="prompt:아프리카 21일차(1/20(수) 케이프타운 근교) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="22" href="prompt:아프리카 22일차(1/21(목) 케이프타운) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="23" href="prompt:아프리카 23일차(1/22(금) 케이프타운 → 싱가포르) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+      <a class="prompt-link" data-day-ask="24" href="prompt:아프리카 24일차(1/23(토) 싱가포르 → 인천) 관련해서 현지 팁이나 준비할 점 알려줘"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>오이에게 이 날 물어보기</a>
+    </div>
+  </div>
+
+  <script>
+    const DAYS = [
+      {
+        day: 1, date: "2026-12-31", label: "12/31(목)", country: "kenya", city: "인천 → 나이로비",
+        title: "출국 · 나이로비 입국 및 집결", transport: "에티하드 비즈니스 · 공항 픽업",
+        stay: "Best Western Plus Meridian Hotel (1/3박)", kind: ["flight"],
+        alert: "개별 비즈니스편(EY827→EY767)으로 현지 12:30 나이로비 도착",
+        items: ["01:15 인천 T1 출발 (EY827) → 06:30 아부다비 도착", "08:10 아부다비 출발 (EY767) → 12:30 나이로비 T1E 도착", "공항 픽업 및 호텔 체크인·휴식, 단체 집결 안내"]
+      },
+      {
+        day: 2, date: "2027-01-01", label: "1/1(금)", country: "kenya", city: "나이로비",
+        title: "시티투어 (기린 센터 · 카렌 블릭센 · KICC)", transport: "전용 차량",
+        stay: "Best Western Plus Meridian Hotel (2/3박)", kind: [],
+        items: ["08:30 호텔 출발 → 09:30 기린 센터", "10:30 카렌 블릭센 생가·박물관", "12:00 허브몰 자유 중식 및 쇼핑", "14:00 KICC 전망대 → 16:00 호텔 복귀 · 저녁 자유식"]
+      },
+      {
+        day: 3, date: "2027-01-02", label: "1/2(토)", country: "kenya", city: "나이바샤",
+        title: "호수 보트 라이딩 · 섬 워킹 사파리", transport: "전용 차량 / 보트",
+        stay: "Best Western Plus Meridian Hotel (3/3박)", kind: ["safari", "optional"],
+        items: ["06:00 조식, 07:30 호텔 출발", "[선택 · $100] 09:30–11:00 나이바샤 호수 보트 라이딩 (1시간 반)", "[선택 · +$30] 11:00–12:30 섬 워킹 사파리 (2시간)", "13:30 롯지 중식 → 17:00 호텔 복귀 · 저녁 자유식(선택 공연·뷔페)"]
+      },
+      {
+        day: 4, date: "2027-01-03", label: "1/3(일)", country: "tanzania", city: "나이로비 → 아루샤",
+        title: "케냐 · 탄자니아 나망가 국경 이동", transport: "전용 차량 (약 7~8시간)",
+        stay: "Palace Hotel Arusha (1박)", kind: [],
+        items: ["07:30 숙소 출발 / 나망가(Namanga) 국경 이동", "케냐 출국 및 탄자니아 입국 심사", "14:00 아루샤 지역 도착, 자유 중식", "15:00 숙소 체크인 및 휴식"]
+      },
+      {
+        day: 5, date: "2027-01-04", label: "1/4(월)", country: "tanzania", city: "아루샤 → 세렝게티",
+        title: "국립공원 사파리 시작", transport: "사파리 차량",
+        stay: "사파리 럭셔리 롯지 (1/2박)", kind: ["safari"],
+        alert: "2박 3일 사파리 짐만 별도 준비!",
+        items: ["07:30 아루샤 숙소 출발 (2박3일 짐 별도 분리)", "12:00 세렝게티 국립공원 도착 (도로 사정에 따라 변동)", "도시락 중식 → 13:00 게임드라이브", "17:30 롯지 도착 → 18:30 석식 및 휴식"]
+      },
+      {
+        day: 6, date: "2027-01-05", label: "1/5(화)", country: "tanzania", city: "응고롱고로 · 세렝게티",
+        title: "풀데이 게임드라이브 사파리", transport: "사파리 차량",
+        stay: "사파리 럭셔리 롯지 (2/2박)", kind: ["safari"],
+        items: ["08:00 숙소 출발 / 오전 게임드라이브", "사자·코끼리·기린 등 야생동물 관찰", "14:00 초원 점심 식사", "16:00 두토 호수 주변 사파리", "17:30 롯지 복귀 → 19:00 석식"]
+      },
+      {
+        day: 7, date: "2027-01-06", label: "1/6(수)", country: "tanzania", city: "응고롱고로 → 모시",
+        title: "응고롱고로 사파리 · 모시 이동", transport: "사파리 차량",
+        stay: "Kibo Palace Hotel Moshi (1/2박)", kind: ["safari"],
+        items: ["07:00 출발 · 응고롱고로 지역 사파리 (약 2~3시간)", "11:30 이동 → 12:30 국립공원 퇴장", "13:00 야외 점심 식사", "18:00 모시 도착 · 호텔 체크인 후 휴식"]
+      },
+      {
+        day: 8, date: "2027-01-07", label: "1/7(목)", country: "tanzania", city: "모시",
+        title: "마테루니 폭포 · 커피 체험 · 챔챔 온천", transport: "전용 차량",
+        stay: "Kibo Palace Hotel Moshi (2/2박)", kind: ["optional"],
+        items: ["08:30 모시 숙소 출발 → 마테루니 이동", "[선택 · $100] 모시 근교 투어: 마테루니 폭포 트레킹 + 커피컬쳐(점심 포함, 등산 2h) + 챔카블루라군·온천 물놀이(2h, 튜브 대여 3~5,000원 별도)", "18:00경 모시 숙소 복귀 및 휴식"]
+      },
+      {
+        day: 9, date: "2027-01-08", label: "1/8(금)", country: "tanzania", city: "모시 → 잔지바르",
+        title: "항공 이동 · 스톤타운 · 야시장", transport: "프리시전항공 (JRO→ZNZ)",
+        stay: "Golden Tulip Stonetown Boutique (1/2박)", kind: ["flight", "optional"],
+        items: ["07:00 숙소 출발 → 08:00 공항", "09:55 JRO 출발 → 11:10 ZNZ 도착", "12:30 호텔 이동, 13:00 자유 중식", "15:00 체크인 → [선택 · $50] 16:00 창구섬 투어 (3~4시간)", "18:00 항구 복귀 → 19:00 야시장 자유 석식"]
+      },
+      {
+        day: 10, date: "2027-01-09", label: "1/9(토)", country: "tanzania", city: "잔지바르",
+        title: "사파리 블루 데이투어", transport: "보트 / 차량",
+        stay: "Golden Tulip Stonetown Boutique (2/2박)", kind: [],
+        items: ["09:30 호텔 출발 → 10:30 라군 수영", "11:30 스노클링 → 13:00 현지식 BBQ 해산물 중식", "14:00 샌드뱅크 방문 / 15:00 수영·열대과일", "16:30 숙소 복귀 및 자유 휴식"]
+      },
+      {
+        day: 11, date: "2027-01-10", label: "1/10(일)", country: "tanzania", city: "잔지바르 → 능위",
+        title: "파제 해변 · 더 락 레스토랑 · 능위", transport: "전용 차량",
+        stay: "Amaan Beach Bungalows (1/2박)", kind: [],
+        items: ["07:30 조식 → 09:00 체크아웃", "10:30 파제 해변 도착 및 자유 관람", "12:00 더 락(The Rock) 레스토랑 방문", "13:30 능위 출발 → 15:00 호텔 체크인 · 석식"]
+      },
+      {
+        day: 12, date: "2027-01-11", label: "1/11(월)", country: "tanzania", city: "능위 해변",
+        title: "향신료 농장 · 자유 휴양 / 말타기", transport: "차량 / 자유 일정",
+        stay: "Amaan Beach Bungalows (2/2박)", kind: ["optional"],
+        alert: "한국 시각 15:00(현지 09:00) 오이가 인솔자 픽업 시간 확인 알림을 띄워드려요",
+        items: ["07:00 조식", "10:00 향신료 투어(자율 참여) 및 시식 · 유기농 점심", "능위 해변 휴식 · 다이빙 또는 [선택 · $50] 해변 말타기 투어 (1시간 라이딩)", "다음 날 새벽 03:45 비행기 대비 휴식 및 짐 정리"]
+      },
+      {
+        day: 13, date: "2027-01-12", label: "1/12(화)", country: "victoria", city: "잔지바르 → 빅토리아 폭포",
+        title: "장거리 항공 이동 · 잠베지강 크루즈", transport: "에티오피아항공 (ADD 경유)",
+        stay: "Victoria Falls Rainbow Hotel (1/3박)", kind: ["flight", "optional"],
+        alert: "출발 시각이 04:05 → 03:45로 20분 당겨졌어요 (숙소 출발 01:30 인솔자 확인 필요)",
+        items: ["01:30 숙소 출발 → 02:30 공항", "03:45 ZNZ 출발 (ADD 2h5m 경유) → 12:10 VFA 도착", "14:30 호텔 체크인", "[선택 · 약 $200] 15:30 빅토리아 폭포 번지점프 (핸디캠 비디오 포함)", "[선택 · 약 $120] 16:45 잠베지강 디너 크루즈 (보트 사파리·저녁 포함)"]
+      },
+      {
+        day: 14, date: "2027-01-13", label: "1/13(수)", country: "victoria", city: "빅토리아 폭포",
+        title: "짐바브웨·잠비아 양국 폭포 투어", transport: "전용 차량 / 도보",
+        stay: "Victoria Falls Rainbow Hotel (2/3박)", kind: ["optional"],
+        items: ["08:30 폭포 투어 출발", "09:00 짐바브웨 쪽 폭포 관람", "11:00 잠비아 쪽 폭포 관람", "12:00 자유 중식 · 자유 일정 ([선택 · $210] 헬기 투어 15분 비행 가능)"]
+      },
+      {
+        day: 15, date: "2027-01-14", label: "1/14(목)", country: "victoria", city: "보츠와나 초베 국립공원",
+        title: "초베 사파리 또는 레프팅 (택1)", transport: "차량 / 보트 / 지프",
+        stay: "Victoria Falls Rainbow Hotel (3/3박)", kind: ["safari", "optional"],
+        items: ["07:00 숙소 출발 및 국경 이동", "[선택 · $200] 초베 사파리: 보트+지프카 사파리 (점심 포함) 또는 [선택 · $180] 레프팅 풀데이투어 (점심 포함) 택1", "18:00 빅토리아 폭포 숙소 복귀"]
+      },
+      {
+        day: 16, date: "2027-01-15", label: "1/15(금)", country: "namibia", city: "빅토리아 폭포 → 빈트후크",
+        title: "항공 이동 · 나미비아 입국", transport: "에어링크 (JNB 경유)",
+        stay: "Town Lodge Windhoek, Namibia (1박)", kind: ["flight", "optional"],
+        items: ["[선택 · $150] 06:00~06:50 라이언 워킹 또는 [선택 · $150~200] 악마의 수영장(데블스풀, 보트+가이드)", "11:00 체크아웃 → 12:00 공항 도착", "14:00 VFA 출발 (요하네스버그 경유) → 19:45 WDH 도착", "입국·비자 처리, 저녁 자유식 및 숙소 이동"]
+      },
+      {
+        day: 17, date: "2027-01-16", label: "1/16(토)", country: "namibia", city: "빈트후크 → 세스리엠",
+        title: "나우클루프트 · 세스리엠 캐년 · 엘림 듄", transport: "전용 차량",
+        stay: "국립공원 내 고급 전통 롯지 (1박)", kind: ["safari"],
+        items: ["07:00–08:00 조식 → 레호보스 이동", "09:06–09:45 휴식 / 나우클루프트 경유", "12:40–14:30 롯지 점심·체크인", "15:25–16:10 세스리엠 캐년 · 16:25–17:25 엘림 듄", "18:05 숙소 복귀 · 19:00 석식(포함)"]
+      },
+      {
+        day: 18, date: "2027-01-17", label: "1/17(일)", country: "namibia", city: "세스리엠 → 스와코프문트",
+        title: "듄45 일출 · 데드블레이 하이킹", transport: "전용 차량 / 도보",
+        stay: "Hotel Schweizerhaus / Cafe Anton (1/2박)", kind: ["safari"],
+        items: ["05:30 롯지 출발", "06:30 듄45 일출 등반(약 1시간 30분)", "08:30 데드블레이 하이킹(약 1시간)", "12:30 휴게소 자유 중식 → 오후 장거리 이동", "16:00 스와코프문트 숙소 체크인"]
+      },
+      {
+        day: 19, date: "2027-01-18", label: "1/18(월)", country: "namibia", city: "스와코프문트",
+        title: "샌드위치 하버 지프카 · 돌핀 크루즈", transport: "4WD / 자유 일정",
+        stay: "Hotel Schweizerhaus / Cafe Anton (2/2박)", kind: ["safari", "optional"],
+        items: ["[선택 · 약 $150~190] 07:45 샌드위치 하버 지프카 투어 (반나절 4시간, 간식·음료 포함)", "플라밍고 서식지·핑크빛 호수 · 4x4 오프로드 사막과 대서양", "13:00 투어 종료 및 숙소 복귀 · 자유 관광 ([선택 · 약 $90] 돌핀 카타마랑 투어: 굴·스파클링 와인·다과 포함)"]
+      },
+      {
+        day: 20, date: "2027-01-19", label: "1/19(화)", country: "southafrica", city: "월비스베이 → 케이프타운",
+        title: "항공 이동 · 케이프타운 도착", transport: "에어링크 (WVB→CPT 직항)",
+        stay: "ONOMO Hotel Cape Town (1/3박)", kind: ["flight"],
+        items: ["07:00부터 조식 · 10:30 숙소 출발 → 11:30 공항 도착", "14:10 WVB 출발 → 16:15 CPT 도착", "18:00 호텔 체크인 · 자유 석식 및 휴식"]
+      },
+      {
+        day: 21, date: "2027-01-20", label: "1/20(수)", country: "southafrica", city: "케이프타운 근교",
+        title: "채프먼스 피크 · 볼더스 비치 펭귄 · 희망봉", transport: "전용 차량 / 도보",
+        stay: "ONOMO Hotel Cape Town (2/3박)", kind: [],
+        items: ["09:00 호텔 출발 · 10:00 채프먼스 피크 드라이브", "12:30 볼더스 비치 펭귄 서식지 · 13:30 자유 중식", "15:00 희망봉(약 1시간 하이킹)", "18:00 호텔 복귀 및 휴식"]
+      },
+      {
+        day: 22, date: "2027-01-21", label: "1/21(목)", country: "southafrica", city: "케이프타운",
+        title: "테이블마운틴 · 와인 · 보캅 · 워터프런트", transport: "전용 차량 / 도보",
+        stay: "ONOMO Hotel Cape Town (3/3박)", kind: ["optional"],
+        items: ["[선택 · $150] 테이블 마운틴, 시티 투어 (케이블카 + 도시 관광): 08:00 이동 및 대기 · 08:30–10:30 관광", "11:30–13:00 점심·와인 테이스팅", "13:30–15:00 보캅 촬영", "15:00–17:00 V&A 워터프런트 자유 관광 · 18:00 복귀"]
+      },
+      {
+        day: 23, date: "2027-01-22", label: "1/22(금)", country: "southafrica", city: "케이프타운 → 싱가포르",
+        title: "귀국 항공편 출발 (싱가포르항공 비즈니스)", transport: "SQ479 (CPT TA → SIN)",
+        stay: "기내 숙박", kind: ["flight"],
+        items: ["인솔 일정 마무리 및 케이프타운 공항 이동", "10:40 CPT 터미널A 출발 (SQ479, 현지 시각)"]
+      },
+      {
+        day: 24, date: "2027-01-23", label: "1/23(토)", country: "southafrica", city: "싱가포르 → 인천",
+        title: "인천 도착 · 여행 종료", transport: "SQ600 (SIN T2 → ICN T1)",
+        stay: "귀가", kind: ["flight"],
+        items: ["싱가포르 창이공항 T2 경유 환승", "09:30 SIN 출발 (SQ600) → 15:40 인천 T1 도착 (한국 시각)"]
+      }
+    ];
+
+    const INTL_FLIGHTS = [
+      { date: "2026-12-31 (목)", badge: "출국 · 비즈니스", from: "ICN", fromSub: "인천 T1", dep: "01:15", to: "AUH", toSub: "아부다비 TA", arr: "06:30*", airline: "에티하드항공 EY827", note: "비행 약 10시간 15분 (한국시각 기준 11:30 도착)" },
+      { date: "2026-12-31 (목)", badge: "연결 · 비즈니스", from: "AUH", fromSub: "아부다비 TA", dep: "08:10*", to: "NBO", toSub: "나이로비 T1E", arr: "12:30*", airline: "에티하드항공 EY767", note: "현지 시각 12:30 도착 (아부다비 경유 1h40m)" },
+      { date: "2027-01-22 (금)", badge: "귀국 · 비즈니스", from: "CPT", fromSub: "케이프타운 TA", dep: "10:40*", to: "SIN", toSub: "싱가포르 창이", arr: "06:15+1*", airline: "싱가포르항공 SQ479", note: "현지 시각 기준 (한국시각 17:40 출발 → 익일 07:15 도착)" },
+      { date: "2027-01-23 (토)", badge: "연결 · 비즈니스", from: "SIN", fromSub: "싱가포르 T2", dep: "08:30*", to: "ICN", toSub: "인천 T1", arr: "15:40", airline: "싱가포르항공 SQ600", note: "인천 도착 15:40 한국 시각 기준 (SIN 09:30 KST)" }
+    ];
+
+    const DOM_FLIGHTS = [
+      { date: "2027-01-08 (금)", badge: "직항 · 1h 15m", from: "JRO", fromSub: "모시", dep: "09:55", to: "ZNZ", toSub: "잔지바르", arr: "11:10", airline: "프리시전항공", note: "기내 5kg 1개 / 위탁 23kg" },
+      { date: "2027-01-12 (화)", badge: "변경됨 · ADD 경유", from: "ZNZ", fromSub: "잔지바르", dep: "03:45", to: "VFA", toSub: "빅토리아폴스", arr: "12:10", airline: "에티오피아항공", note: "ADD 2h5m 경유(총 9h25m) · 기내 7kg 1개 / 위탁 23kg 2개", alert: true },
+      { date: "2027-01-15 (금)", badge: "JNB 경유 · 5h 45m", from: "VFA", fromSub: "빅토리아폴스", dep: "14:00", to: "WDH", toSub: "빈트후크", arr: "19:45", airline: "에어링크", note: "요하네스버그 경유 · 기내 8kg 1개 / 위탁 20kg 1개" },
+      { date: "2027-01-19 (화)", badge: "직항 · 2h 05m", from: "WVB", fromSub: "월비스베이", dep: "14:10", to: "CPT", toSub: "케이프타운", arr: "16:15", airline: "에어링크", note: "기내 8kg 1개 / 위탁 20kg 1개" }
+    ];
+
+    const STAYS = [
+      { region: "🇰🇪 나이로비", type: "호텔 · 2인 1실", nights: "3박", name: "Best Western Plus Meridian Hotel", dates: "12/31 — 1/3 (조식 포함)" },
+      { region: "🇹🇿 아루샤", type: "호텔 · 2인 1실", nights: "1박", name: "Palace Hotel Arusha", dates: "1/3 — 1/4 (조식 포함)" },
+      { region: "🇹🇿 세렝게티", type: "롯지 · 2인 1실", nights: "2박", name: "사파리 럭셔리 롯지", dates: "1/4 — 1/6 (조식·석식 포함)" },
+      { region: "🇹🇿 모시", type: "호텔 · 2인 1실", nights: "2박", name: "Kibo Palace Hotel Moshi", dates: "1/6 — 1/8 (조식 포함)" },
+      { region: "🇹🇿 잔지바르", type: "호텔 · 2인 1실", nights: "2박", name: "Golden Tulip Stonetown Boutique", dates: "1/8 — 1/10 (조식 포함)" },
+      { region: "🇹🇿 능위 해변", type: "호텔 · 2인 1실", nights: "2박", name: "Amaan Beach Bungalows", dates: "1/10 — 1/12 (조식 포함)" },
+      { region: "🇿🇼 빅토리아 폭포", type: "호텔 · 2인 1실", nights: "3박", name: "Victoria Falls Rainbow Hotel", dates: "1/12 — 1/15 (조식 포함)" },
+      { region: "🇳🇦 빈트후크", type: "호텔 · 2인 1실", nights: "1박", name: "Town Lodge Windhoek, Namibia", dates: "1/15 — 1/16 (조식 포함)" },
+      { region: "🇳🇦 세스리엠", type: "롯지 · 2인 1실", nights: "1박", name: "국립공원 내 고급 전통 롯지", dates: "1/16 — 1/17 (조식·석식 포함)" },
+      { region: "🇳🇦 스와코프문트", type: "호텔 · 2인 1실", nights: "2박", name: "Hotel Schweizerhaus / Cafe Anton", dates: "1/17 — 1/19 (조식 포함)" },
+      { region: "🇿🇦 케이프타운", type: "호텔 · 2인 1실", nights: "3박", name: "ONOMO Hotel Cape Town – Inn On The Square", dates: "1/19 — 1/22 (조식 포함)" }
+    ];
+
+    const DEFAULT_PACK = [
+      { id: "passport", label: "여권 · 황열병 예방접종 증명서 · E-티켓 사본", note: "유효기간 6개월+ · 빈 사증 페이지 3면 이상(나미비아)" },
+      { id: "kenya_eta", label: "케냐 eTA 승인서 · 의무보험 증명서 (저장 · 출력본)", note: "사전 필수 · eTA USD 30~ + 보험 USD 44.50 (합 약 100,400원~)" },
+      { id: "plug_za", label: "남아공 전용 멀티어댑터 (Type M)", note: "알리 주문건 배송 추적 중" },
+      { id: "safari_bag", label: "2박 3일 세렝게티 사파리용 소형 백팩/더플백", note: "1/4 아루샤 출발 시 별도 분리" },
+      { id: "dust_gear", label: "사막·사파리 방진 마스크 · 선글라스 · 모자", note: "세렝게티·나미브사막" },
+      { id: "swim_gear", label: "수영복 · 아쿠아슈즈 · 방수팩", note: "잔지바르 스노클링 · 챔챔 온천" },
+      { id: "jacket", label: "경량 패딩 / 바람막이", note: "세렝게티·듄45 새벽 일교차 대비" },
+      { id: "meds", label: "말라리아 예방약 · 지사제 · 벌레기피제 · 상비약", note: "현지 약국 대비" },
+      { id: "cash_usd", label: "달러($) 신권 소액권 & 해외결제 카드", note: "팁·선택투어·비자 비용" }
+    ];
+
+    const OPTIONAL_TOURS = [
+      { id: "naivasha", name: "나이바샤 사파리", region: "🇰🇪 나이로비 · 나이바샤 (3일차 · 1/2 토)", priceText: "$100 (+30)", min: 100, max: 130, note: "보트 라이딩(1시간 반) + 섬 워킹 사파리(2시간) 선택 추가 30불" },
+      { id: "moshi", name: "모시 근교 투어", region: "🇹🇿 탄자니아 · 모시 (8일차 · 1/7 목)", priceText: "$100", min: 100, max: 100, note: "마테루니폭포 + 커피컬쳐(점심 포함) 등산 2h + 챔카블루라군·온천 물놀이 2h (튜브 대여 3~5,000원 별도)" },
+      { id: "changuu", name: "창구섬 투어", region: "🇹🇿 탄자니아 · 잔지바르 (9일차 · 1/8 금)", priceText: "$50", min: 50, max: 50, note: "3~4시간 소요" },
+      { id: "horse", name: "해변 말타기 투어", region: "🇹🇿 탄자니아 · 잔지바르 (12일차 · 1/11 월)", priceText: "$50", min: 50, max: 50, note: "1시간 라이딩" },
+      { id: "zambezi", name: "잠베지강 디너크루즈", region: "🇿🇼 짐바브웨 · 빅폴 (13일차 · 1/12 화)", priceText: "약 $120", min: 120, max: 120, note: "보트 사파리, 저녁 식사 포함" },
+      { id: "bungee", name: "번지점프", region: "🇿🇼 짐바브웨 · 빅폴 (13일차 · 1/12 화)", priceText: "약 $200", min: 200, max: 200, note: "빅토리아 도착 당일 오후 (핸디캠 비디오 포함)" },
+      { id: "heli", name: "헬기 투어", region: "🇿🇼 짐바브웨 · 빅폴 (14일차 등 · 1/13 수)", priceText: "$210", min: 210, max: 210, note: "15분 비행" },
+      { id: "chobe", name: "초베 사파리", region: "🇧🇼 보츠와나 · 빅폴 (15일차 · 1/14 목)", priceText: "$200", min: 200, max: 200, note: "보트+지프카 사파리 점심 포함 (초베 or 레프팅 택1)" },
+      { id: "rafting", name: "레프팅", region: "🇿🇼 짐바브웨 · 빅폴 (15일차 · 1/14 목)", priceText: "$180", min: 180, max: 180, note: "풀데이투어 + 점심 포함 (초베 or 레프팅 택1)" },
+      { id: "lion", name: "라이언워킹", region: "🇿🇼 짐바브웨 · 빅폴 (16일차 · 1/15 금)", priceText: "$150", min: 150, max: 150, note: "빅토리아 마지막날 오전 6시 출발" },
+      { id: "devils", name: "악마의 수영장", region: "🇿🇼 짐바브웨 · 빅폴 (16일차 · 1/15 금)", priceText: "$150~200", min: 150, max: 200, note: "런치 타임: 보트 + 가이드 포함" },
+      { id: "dolphin", name: "돌핀 카타마랑 투어", region: "🇳🇦 나미비아 · 스와코프문트 (19일차 · 1/18 월)", priceText: "약 $90", min: 90, max: 90, note: "굴(Oyster)과 스파클링 와인, 다과 등이 포함" },
+      { id: "sandwich", name: "샌드위치하버 지프카 투어", region: "🇳🇦 나미비아 · 스와코프문트 (19일차 · 1/18 월)", priceText: "약 $150~190", min: 150, max: 190, note: "반나절 투어(4시간), 간식·음료 포함" },
+      { id: "tablemt", name: "테이블 마운틴, 시티 투어", region: "🇿🇦 남아공 · 케이프타운 (22일차 · 1/21 목)", priceText: "$150", min: 150, max: 150, note: "테이블 마운틴 케이블카 + 도시 관광" }
+    ];
+
+    let activeCountry = sessionStorage.getItem("af_country") || "all";
+    let activeKind = sessionStorage.getItem("af_kind") || "all";
+    let activeTab = sessionStorage.getItem("af_tab") || "schedule";
+
+    function todaySeoulStr() {
+      const now = new Date();
+      const kst = new Date(now.getTime() + 9 * 3600000);
+      return kst.toISOString().slice(0, 10);
+    }
+
+    function updateDday() {
+      const today = todaySeoulStr();
+      const start = new Date("2026-12-31T00:00:00+09:00");
+      const cur = new Date(today + "T00:00:00+09:00");
+      const diff = Math.round((start - cur) / 86400000);
+      const mainEl = document.getElementById("ddayMain");
+      const subEl = document.getElementById("ddaySub");
+      if (diff > 0) {
+        mainEl.textContent = "D-" + diff;
+        subEl.textContent = "출발 전";
+      } else if (diff >= -23) {
+        const dayNum = Math.abs(diff) + 1;
+        mainEl.textContent = "DAY " + dayNum;
+        subEl.textContent = "여행 중";
+      } else {
+        mainEl.textContent = "완료";
+        subEl.textContent = "귀국 후";
+      }
+    }
+
+    let lastSeoulDate = todaySeoulStr();
+    function refreshIfDateChanged() {
+      const today = todaySeoulStr();
+      if (today !== lastSeoulDate) {
+        lastSeoulDate = today;
+        updateDday();
+        renderDays();
+      } else {
+        updateDday();
+      }
+    }
+    setInterval(refreshIfDateChanged, 60000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshIfDateChanged();
+    });
+    window.addEventListener("pageshow", refreshIfDateChanged);
+
+    function isDayDone(day) {
+      return localStorage.getItem("day_done_" + day) === "1";
+    }
+
+    function toggleDayDone(day) {
+      const next = isDayDone(day) ? "0" : "1";
+      localStorage.setItem("day_done_" + day, next);
+      renderDays();
+    }
+
+    function getDayNote(day) {
+      return localStorage.getItem("day_note_" + day) || "";
+    }
+
+    function saveDayNote(day, val) {
+      localStorage.setItem("day_note_" + day, val);
+    }
+
+    function renderDays() {
+      const grid = document.getElementById("daysGrid");
+      const today = todaySeoulStr();
+      let doneCount = 0;
+      for (const d of DAYS) if (isDayDone(d.day)) doneCount++;
+      document.getElementById("progressText").textContent = `${doneCount} / ${DAYS.length}일 완료`;
+
+      const filtered = DAYS.filter(d => {
+        if (activeCountry !== "all" && d.country !== activeCountry) return false;
+        if (activeKind === "optional" && !d.kind.includes("optional")) return false;
+        if (activeKind === "flight" && !d.kind.includes("flight")) return false;
+        if (activeKind === "safari" && !d.kind.includes("safari")) return false;
+        if (activeKind === "undone" && isDayDone(d.day)) return false;
+        return true;
+      });
+
+      const staticPool = document.getElementById("staticDayAsks");
+      if (staticPool) {
+        grid.querySelectorAll("[data-day-ask]").forEach(el => staticPool.appendChild(el));
+      }
+      grid.innerHTML = "";
+      for (const d of filtered) {
+        const done = isDayDone(d.day);
+        const isToday = d.date === today;
+        const note = getDayNote(d.day);
+        const card = document.createElement("article");
+        card.className = "day-card" + (isToday ? " is-today open" : "") + (done ? " is-done" : "");
+
+        let tagsHtml = "";
+        if (d.kind.includes("optional")) tagsHtml += `<span class="tag tag-optional">선택투어</span>`;
+        if (d.kind.includes("flight")) tagsHtml += `<span class="tag tag-flight">항공</span>`;
+        if (d.kind.includes("safari")) tagsHtml += `<span class="tag tag-safari">사파리</span>`;
+        if (d.alert) tagsHtml += `<span class="tag tag-alert">체크</span>`;
+
+        const formatItem = (it) => it.replace(/\[선택[^\]]*\]/g, (m) => `<span class="opt-inline-badge">${m.slice(1, -1)}</span>`);
+
+        card.innerHTML = `
+          <div class="day-head">
+            <button class="day-toggle" type="button" aria-expanded="${isToday ? "true" : "false"}">
+              <div class="day-num-box">
+                <span class="day-num">${d.day}일차</span>
+                <span class="day-date">${d.label}</span>
+              </div>
+              <div class="day-main">
+                <div class="day-city-row">
+                  <span class="day-city">${d.city}</span>
+                  ${tagsHtml}
+                </div>
+                <div class="day-title">${d.title}</div>
+              </div>
+            </button>
+            <button class="day-done-btn ${done ? "checked" : ""}" type="button" aria-label="${d.day}일차 완료 표시">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-${done ? "check-circle" : "circle"}"></use></svg>
+            </button>
+          </div>
+          <div class="day-body">
+            <div class="day-meta-grid">
+              <div class="meta-box">
+                <div class="meta-label"><svg class="glyph" style="width:14px;height:14px"><use href="#glyph-bed"></use></svg>숙소</div>
+                <div class="meta-val">${d.stay}</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-label"><svg class="glyph" style="width:14px;height:14px"><use href="#glyph-car"></use></svg>이동</div>
+                <div class="meta-val">${d.transport}</div>
+              </div>
+            </div>
+            ${d.alert ? `<div class="alert-box"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg><span>${d.alert}</span></div>` : ""}
+            <ul class="timeline-list">${d.items.map(it => `<li>${formatItem(it)}</li>`).join("")}</ul>
+            <textarea class="note-area" placeholder="이 날의 개인 메모 (준비물, 팁, 약속 등)">${note.replace(/</g, "&lt;")}</textarea>
+            <div class="day-actions"></div>
+          </div>
+        `;
+
+        const askSlot = card.querySelector(".day-actions");
+        const askLink = staticPool ? staticPool.querySelector(`[data-day-ask="${d.day}"]`) : null;
+        if (askSlot && askLink) {
+          askSlot.appendChild(askLink);
+        }
+
+        const toggleBtn = card.querySelector(".day-toggle");
+        toggleBtn.addEventListener("click", () => {
+          const isOpen = card.classList.toggle("open");
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        card.querySelector(".day-done-btn").addEventListener("click", () => toggleDayDone(d.day));
+        card.querySelector(".note-area").addEventListener("input", (e) => saveDayNote(d.day, e.target.value));
+        grid.appendChild(card);
+      }
+    }
+
+    function renderFlights() {
+      const renderList = (list, targetId) => {
+        const el = document.getElementById(targetId);
+        el.innerHTML = list.map(f => `
+          <article class="flight-card">
+            <div class="flight-top">
+              <span class="flight-date">${f.date}</span>
+              <span class="tag ${f.alert ? "tag-alert" : "tag-flight"}">${f.badge}</span>
+            </div>
+            <div class="flight-route">
+              <div>
+                <div class="airport-code">${f.from}</div>
+                <div class="airport-time">${f.dep}</div>
+                <div class="airport-name">${f.fromSub}</div>
+              </div>
+              <div class="flight-arrow">
+                <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+                <div style="margin-top:2px">${f.airline}</div>
+              </div>
+              <div style="text-align:right">
+                <div class="airport-code">${f.to}</div>
+                <div class="airport-time">${f.arr}</div>
+                <div class="airport-name">${f.toSub}</div>
+              </div>
+            </div>
+            <div class="flight-foot">${f.note}</div>
+          </article>
+        `).join("");
+      };
+      renderList(INTL_FLIGHTS, "intlFlightsGrid");
+      renderList(DOM_FLIGHTS, "domFlightsGrid");
+    }
+
+    function renderStays() {
+      document.getElementById("staysGrid").innerHTML = STAYS.map(s => `
+        <article class="stay-card">
+          <div class="stay-top">
+            <span class="stay-region">${s.region}</span>
+            <span class="stay-nights">${s.nights}</span>
+          </div>
+          <div class="stay-name">${s.name}</div>
+          <div class="stay-sub">${s.type} · ${s.dates}</div>
+        </article>
+      `).join("");
+    }
+
+    function getCustomPackIds() {
+      try {
+        return JSON.parse(localStorage.getItem("pack_custom_ids") || "[]");
+      } catch { return []; }
+    }
+
+    function renderPacking() {
+      const listEl = document.getElementById("packingList");
+      const customIds = getCustomPackIds();
+      const customItems = customIds.map(id => ({
+        id,
+        label: localStorage.getItem("pack_custom_label_" + id) || "",
+        note: "직접 추가",
+        custom: true
+      })).filter(it => it.label);
+
+      const all = [...DEFAULT_PACK, ...customItems];
+      listEl.innerHTML = "";
+      for (const item of all) {
+        const checked = localStorage.getItem("pack_done_" + item.id) === "1";
+        const row = document.createElement("div");
+        row.className = "pack-item" + (checked ? " checked" : "");
+        row.innerHTML = `
+          <div class="pack-box">${checked ? '<svg class="glyph" style="width:15px;height:15px"><use href="#glyph-check"></use></svg>' : ""}</div>
+          <div style="flex:1;min-width:0">
+            <div class="pack-label">${item.label.replace(/</g, "&lt;")}</div>
+            ${item.note ? `<div class="pack-note">${item.note}</div>` : ""}
+          </div>
+          ${item.custom ? '<button class="del-btn" type="button" aria-label="삭제"><svg class="glyph"><use href="#glyph-trash"></use></svg></button>' : ""}
+        `;
+        row.addEventListener("click", (e) => {
+          if (e.target.closest(".del-btn")) return;
+          const next = checked ? "0" : "1";
+          localStorage.setItem("pack_done_" + item.id, next);
+          renderPacking();
+        });
+        const delBtn = row.querySelector(".del-btn");
+        if (delBtn) {
+          delBtn.addEventListener("click", () => {
+            const ids = getCustomPackIds().filter(x => x !== item.id);
+            localStorage.setItem("pack_custom_ids", JSON.stringify(ids));
+            localStorage.removeItem("pack_custom_label_" + item.id);
+            localStorage.removeItem("pack_done_" + item.id);
+            renderPacking();
+          });
+        }
+        listEl.appendChild(row);
+      }
+    }
+
+    function addCustomPack() {
+      const input = document.getElementById("newPackInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const id = "c" + Date.now();
+      const ids = getCustomPackIds();
+      ids.push(id);
+      localStorage.setItem("pack_custom_ids", JSON.stringify(ids));
+      localStorage.setItem("pack_custom_label_" + id, text);
+      input.value = "";
+      renderPacking();
+    }
+
+    function renderOptionalTours() {
+      const grid = document.getElementById("optionalGrid");
+      let count = 0;
+      let minSum = 0;
+      let maxSum = 0;
+      grid.innerHTML = "";
+
+      for (const t of OPTIONAL_TOURS) {
+        const picked = localStorage.getItem("opt_pick_" + t.id) === "1";
+        if (picked) {
+          count++;
+          minSum += t.min;
+          maxSum += t.max;
+        }
+        const card = document.createElement("article");
+        card.className = "opt-card" + (picked ? " selected" : "");
+        card.innerHTML = `
+          <div class="opt-check">${picked ? '<svg class="glyph" style="width:15px;height:15px"><use href="#glyph-check"></use></svg>' : ""}</div>
+          <div class="opt-body">
+            <div class="opt-head">
+              <span class="opt-name">${t.name}</span>
+              <span class="opt-price">${t.priceText}</span>
+            </div>
+            <div class="opt-region">${t.region}</div>
+            <div class="opt-note">${t.note}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          localStorage.setItem("opt_pick_" + t.id, picked ? "0" : "1");
+          renderOptionalTours();
+        });
+        grid.appendChild(card);
+      }
+
+      const fmt = (a, b) => a === b ? `$${a.toLocaleString()}` : `$${a.toLocaleString()}~${b.toLocaleString()}`;
+      document.getElementById("optSummarySub").textContent = count > 0 ? `${count}개 선택됨 (예상 합계)` : "원하는 투어를 탭하면 달러 합계를 계산해 드려요";
+      document.getElementById("optTotalMain").textContent = fmt(minSum, maxSum);
+      document.getElementById("optTotalBuffer").textContent = `여유분 20% 포함 ${fmt(Math.round(minSum * 1.2), Math.round(maxSum * 1.2))}`;
+    }
+
+    const DINING_GROUPS = [
+      {
+        country: "kenya",
+        region: "🇰🇪 케냐 · 나이로비 (허브몰 점심 · 시내 저녁)",
+        days: "1~3일차 · 12/31(목)~1/2(토)",
+        hotel: "Best Western Plus Meridian Hotel",
+        meals: "1일차(자유) · 2일차 점심(허브몰) & 저녁 자유 · 3일차 저녁 자유",
+        places: [
+          { id: "nbo_phoenician", name: "Phoenician Gardens", rating: 4.7, reviews: 66, meal: "2일차 점심", price: "$$$", hours: "매일 11:00~22:00 (일 ~21:30)", desc: "허브몰 맞은편 · 정원 레스토랑 (지중해/그릴)", url: "https://www.google.com/maps/search/?api=1&query=Phoenician+Gardens+Nairobi%2C+Kenya" },
+          { id: "nbo_bushcayenne", name: "Bush Cayenne Restaurant, Karen", rating: 4.6, reviews: 247, meal: "2일차 점심", price: "$$$", hours: "매일 07:00~22:00", desc: "카렌 지역 인기 가든 다이닝", url: "https://www.google.com/maps/search/?api=1&query=Bush+Cayenne+Restaurant%2C+Karen+Nairobi%2C+Kenya" },
+          { id: "nbo_cafecassia", name: "Cafe Cassia", rating: 4.8, reviews: 846, meal: "2일차 점심", price: "$$$", hours: "목 07:30~21:30 / 금·토 ~22:30", desc: "카렌 · 현지인/여행객 모두 고평점", url: "https://www.google.com/maps/search/?api=1&query=Cafe+Cassia+Nairobi%2C+Kenya" },
+          { id: "nbo_mawimbi", name: "Mawimbi Seafood Restaurant", rating: 4.6, reviews: 2024, meal: "저녁 추천", price: "$$$$", hours: "매일 11:00~24:00", desc: "Meridian 호텔 인근 · 대표 해산물 파인다이닝", url: "https://www.google.com/maps/search/?api=1&query=Mawimbi+Seafood+Restaurant+Nairobi%2C+Kenya" },
+          { id: "nbo_tatu", name: "TATU RESTAURANT", rating: 4.7, reviews: 135, meal: "저녁 추천", price: "$$$$", hours: "매일 12:00~15:00 / 18:00~22:00", desc: "Fairmont Norfolk · 스테이크/파인다이닝", url: "https://www.google.com/maps/search/?api=1&query=TATU+RESTAURANT+Nairobi%2C+Kenya" },
+          { id: "nbo_sayari", name: "Sayari All Day Dining", rating: 4.8, reviews: 369, meal: "저녁 추천", price: "$$", hours: "24시간 영업", desc: "Westlands · 늦은 저녁도 무난한 올데이 다이닝", url: "https://www.google.com/maps/search/?api=1&query=Sayari+All+Day+Dining+Nairobi%2C+Kenya" },
+          { id: "nbo_koreagarden", name: "Korea Garden Restaurant", korean: true, meal: "점심·저녁", rating: 4.5, reviews: 511, price: "$$", hours: "매일 11:30~21:30", desc: "Kanjata Rd · 정통 한식·바비큐 인기 한식당", url: "https://maps.google.com/?cid=9946562757871505319&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+          { id: "nbo_ain", name: "Ain Korean Restaurant", korean: true, meal: "점심·저녁", rating: 4.5, reviews: 328, price: "$$", hours: "매일 09:00~21:00", desc: "정통 한식 · 오전 9시부터 일찍 이용 가능", url: "https://maps.google.com/?cid=11085506588021418848&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" }
+        ]
+      },
+      {
+        country: "tanzania",
+        region: "🇹🇿 탄자니아 · 아루샤",
+        days: "4일차 · 1/3(일)",
+        hotel: "Palace Hotel Arusha",
+        meals: "14:00 도착 후 자유 중식 · 저녁 자유",
+        places: [
+          { id: "aru_cafe", name: "Cafe Arusha", rating: 4.9, reviews: 511, meal: "점심·저녁", price: "$$", hours: "매일 08:00~22:00", desc: "Arusha Mall 3층 · 깔끔한 식사·디저트·커피", url: "https://www.google.com/maps/search/?api=1&query=Cafe+Arusha+Arusha%2C+Tanzania" },
+          { id: "aru_eatme", name: "Eat Me", rating: 4.8, reviews: 156, meal: "점심·저녁", price: "$$", hours: "일 12:00~22:00 (월 휴무)", desc: "4일차(일) 정상 영업 · 현지 인기 캐주얼", url: "https://www.google.com/maps/search/?api=1&query=Eat+Me+Arusha%2C+Tanzania" },
+          { id: "aru_rooftop", name: "The Rooftop", rating: 4.7, reviews: 234, meal: "저녁 추천", price: "$$$", hours: "매일 12:00~24:00", desc: "Gran Meliá Arusha · 루프탑 뷰 다이닝", url: "https://www.google.com/maps/search/?api=1&query=The+Rooftop+Arusha%2C+Tanzania" },
+          { id: "aru_bonavista", name: "Bona Vista ~ The Rooftop", rating: 4.6, reviews: 37, meal: "점심·저녁", price: "$$", hours: "매일 06:30~22:30", desc: "Goliondoi Rd · 호텔 인근 루프탑", url: "https://www.google.com/maps/search/?api=1&query=Bona+Vista+~+The+Rooftop+Arusha%2C+Tanzania" },
+          { id: "aru_siku", name: "SIKU RESTAURANT/JFC", korean: true, rating: 4.8, reviews: 130, meal: "점심·저녁", price: "$$$", hours: "매일 07:00~23:00", desc: "Kijenge · 한식 바비큐(예약 권장)·제육·육개장·스시 (제리에프씨 동일 위치)", url: "https://maps.google.com/?cid=10700474973143638407&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" }
+        ]
+      },
+      {
+        country: "tanzania",
+        region: "🇹🇿 탄자니아 · 모시",
+        days: "7~8일차 · 1/6(수)~1/7(목)",
+        hotel: "Kibo Palace Hotel Moshi",
+        meals: "18:00 체크인·복귀 후 저녁 자유",
+        places: [
+          { id: "mos_neneu", name: "Neneu Restaurant", rating: 4.9, reviews: 78, meal: "저녁 추천", price: "$$", hours: "매일 07:00~23:30", desc: "늦게까지 영업 · 고평점 로컬 다이닝", url: "https://www.google.com/maps/search/?api=1&query=Neneu+Restaurant+Moshi%2C+Tanzania" },
+          { id: "mos_mas", name: "MAS' Restaurant, Bar & Cafe", rating: 4.8, reviews: 51, meal: "저녁 추천", price: "$", hours: "매일 07:30~21:00", desc: "Aga Khan Rd · 가성비 좋고 조용한 분위기", url: "https://www.google.com/maps/search/?api=1&query=MAS%27+Restaurant%2C+Bar+%26+Cafe+Moshi%2C+Tanzania" },
+          { id: "mos_jackfruit", name: "Jackfruit Cafe", rating: 4.7, reviews: 476, meal: "저녁 추천", price: "$$", hours: "매일 11:00~20:00", desc: "리뷰 많은 인기 카페·레스토랑 (20시 마감 주의)", url: "https://www.google.com/maps/search/?api=1&query=Jackfruit+Cafe+Moshi%2C+Tanzania" },
+          { id: "mos_delight", name: "Moshi Delight Restaurant", rating: 4.6, reviews: 273, meal: "저녁 추천", price: "$$", hours: "매일 08:00~21:30", desc: "피자·버거·아프리카 현지식 모두 가능", url: "https://www.google.com/maps/search/?api=1&query=Moshi+Delight+Restaurant+Moshi%2C+Tanzania" },
+          { id: "mos_jays", name: "Jay's Kitchen Moshi", korean: true, rating: 4.4, reviews: 402, meal: "저녁 추천", price: "$$", hours: "일~목 06:30~22:00 (금·토 ~23:00)", desc: "Boma Rd · 김치찌개·불고기·비빔밥·김밥·라면·치킨 (BBQ는 하루 전 예약)", url: "https://maps.google.com/?cid=15772205988221035012&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" }
+        ]
+      },
+      {
+        country: "tanzania",
+        region: "🇹🇿 탄자니아 · 잔지바르 스톤타운",
+        days: "9~10일차 · 1/8(금)~1/9(토)",
+        hotel: "Golden Tulip Stonetown Boutique",
+        meals: "9일차 점심·야시장 저녁 자유 · 10일차 저녁 자유",
+        places: [
+          { id: "znz_outofafrika", name: "Out of Afrika", rating: 4.7, reviews: 1086, meal: "점심·저녁", price: "$$$", hours: "매일 08:00~23:30", desc: "Shangani · 해산물·현지식 인기 맛집", url: "https://www.google.com/maps/search/?api=1&query=Out+of+Afrika+Stone+Town%2C+Zanzibar%2C+Tanzania" },
+          { id: "znz_5th", name: "The 5th Restaurant", rating: 4.7, reviews: 152, meal: "저녁 추천", price: "$$$", hours: "매일 08:00~23:00", desc: "Hurumzi St · 스톤타운 뷰 루프탑 레스토랑", url: "https://www.google.com/maps/search/?api=1&query=The+5th+Restaurant+Stone+Town%2C+Zanzibar%2C+Tanzania" },
+          { id: "znz_ctfm", name: "Cape Town Fish Market Zanzibar", rating: 4.5, reviews: 4281, meal: "점심·저녁", price: "$$$", hours: "매일 09:00~23:00", desc: "포로다니 야시장 바로 앞 · 스시·해산물 (리뷰 4,200+)", url: "https://www.google.com/maps/search/?api=1&query=Cape+Town+Fish+Market+Zanzibar+Stone+Town%2C+Zanzibar%2C+Tanzania" },
+          { id: "znz_jibbap", name: "Jibbap (집밥)", korean: true, rating: 4.9, reviews: 218, meal: "점심·저녁", price: "$$", hours: "월~토 11:00~15:00 / 17:00~21:00 (일 휴무)", desc: "Jastuma · 9~10일차(금·토) 영업, 가정식 한식 (스톤타운에서 택시 이동)", url: "https://maps.google.com/?cid=7543685012444896531&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+          { id: "znz_yeoyum", name: "Yeoyum", korean: "한식 퓨전", rating: 4.7, reviews: 455, meal: "점심·저녁", price: "$$", hours: "매일 08:00~22:00", desc: "Shangani 우체국 위층 · 코리안 치킨 박스·고추장 마요·로디드 프라이즈", url: "https://maps.google.com/?cid=12739810567019212720&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" }
+        ]
+      },
+      {
+        country: "tanzania",
+        region: "🇹🇿 탄자니아 · 능위 해변",
+        days: "12일차 · 1/11(월)",
+        hotel: "Amaan Beach Bungalows",
+        meals: "12일차 저녁 자유 (11일차 석식 포함)",
+        places: [
+          { id: "nun_barakana", name: "BARAKANA Restaurant Nungwi", rating: 4.9, reviews: 323, meal: "저녁 추천", price: "$$", hours: "매일 11:30~22:00", desc: "평점 4.9 · 해산물·현지 요리 고평점", url: "https://www.google.com/maps/search/?api=1&query=BARAKANA+Restaurant+Nungwi+Nungwi%2C+Zanzibar%2C+Tanzania" },
+          { id: "nun_babazula", name: "Baba zula Restaurant", rating: 4.9, reviews: 222, meal: "저녁 추천", price: "$$$", hours: "월 12:00~22:00", desc: "평점 4.9 · 분위기 좋은 캐주얼 다이닝", url: "https://www.google.com/maps/search/?api=1&query=Baba+zula+Restaurant+Nungwi%2C+Zanzibar%2C+Tanzania" },
+          { id: "nun_197", name: "197 Restaurant & Bar", rating: 4.8, reviews: 881, meal: "저녁 추천", price: "$$$", hours: "매일 10:00~22:00", desc: "리뷰 880+ · 능위 인기 레스토랑·바", url: "https://www.google.com/maps/search/?api=1&query=197+Restaurant+%26+Bar+Nungwi%2C+Zanzibar%2C+Tanzania" },
+          { id: "nun_mahimahi", name: "MAHI MAHI Beach Bar & Restaurant", rating: 4.7, reviews: 544, meal: "저녁 추천", price: "$$$", hours: "월 07:30~23:30", desc: "해변 바로 앞 · 다음 날 새벽 비행 전 일찍 식사 추천", url: "https://www.google.com/maps/search/?api=1&query=MAHI+MAHI+Beach+Bar+%26+Restaurant+Nungwi%2C+Zanzibar%2C+Tanzania" }
+        ]
+      },
+      {
+        country: "victoria",
+        region: "🇿🇼 짐바브웨 · 빅토리아 폭포",
+        days: "13~15일차 · 1/12(화)~1/14(목)",
+        hotel: "Victoria Falls Rainbow Hotel",
+        meals: "14일차 점심 자유 · 저녁 자유 (크루즈 미선택 시 13일차도 자유)",
+        places: [
+          { id: "vfa_baines", name: "Baines Restaurant", rating: 4.7, reviews: 425, meal: "점심·저녁", price: "$$", hours: "매일 10:00~21:00", desc: "Zambezi Dr · 뷰 좋은 인기 레스토랑", url: "https://www.google.com/maps/search/?api=1&query=Baines+Restaurant+Victoria+Falls%2C+Zimbabwe" },
+          { id: "vfa_lookout", name: "The Lookout Cafe - Wild Horizons", rating: 4.6, reviews: 2519, meal: "14일차 점심", price: "$$", hours: "매일 08:00~21:30", desc: "바토카 협곡 절벽 뷰 · 폭포 관광 후 점심 명소", url: "https://www.google.com/maps/search/?api=1&query=The+Lookout+Cafe+-+Wild+Horizons+Victoria+Falls%2C+Zimbabwe" },
+          { id: "vfa_social", name: "The Social Kitchen Victoria Falls", rating: 4.7, reviews: 181, meal: "점심·저녁", price: "$$", hours: "매일 07:00~20:30", desc: "브런치·건강식 · 깔끔한 분위기", url: "https://www.google.com/maps/search/?api=1&query=The+Social+Kitchen+Victoria+Falls+Victoria+Falls%2C+Zimbabwe" },
+          { id: "vfa_zulu", name: "Zulu Bistro Bar", rating: 4.6, reviews: 306, meal: "저녁 추천", price: "$$", hours: "매일 10:00~22:00", desc: "시내 중심 · 저녁 22시까지 여유롭게 식사", url: "https://www.google.com/maps/search/?api=1&query=Zulu+Bistro+Bar+Victoria+Falls%2C+Zimbabwe" },
+          { id: "vfa_3monkeys", name: "The Three Monkeys Restaurant & Bar", rating: 4.5, reviews: 2322, meal: "저녁 추천", price: "$$", hours: "매일 11:00~21:00", desc: "호텔 인근 대표 맛집 · 옛 기차역 분위기", url: "https://www.google.com/maps/search/?api=1&query=The+Three+Monkeys+Restaurant+%26+Bar+Victoria+Falls%2C+Zimbabwe" }
+        ]
+      },
+      {
+        country: "namibia",
+        region: "🇳🇦 나미비아 · 빈트후크",
+        days: "16일차 · 1/15(금)",
+        hotel: "Town Lodge Windhoek, Namibia",
+        meals: "19:45 공항 도착 후 저녁 자유식",
+        places: [
+          { id: "wdh_stellenbosch", name: "The Stellenbosch Tasting Room", rating: 4.6, reviews: 97, meal: "저녁 추천", price: "$$", hours: "매일 07:00~22:00", desc: "와인 페어링·스테이크 (22시 마감)", url: "https://www.google.com/maps/search/?api=1&query=The+Stellenbosch+Tasting+Room+Windhoek%2C+Namibia" },
+          { id: "wdh_skyview", name: "Sky View Restaurant & Wine Bar", rating: 4.6, reviews: 16, meal: "저녁 추천", price: "$$", hours: "금 08:00~22:30 (일 휴무)", desc: "16일차(금) 밤 영업 · 야경 와인바", url: "https://www.google.com/maps/search/?api=1&query=Sky+View+Restaurant+%26+Wine+Bar+Windhoek%2C+Namibia" },
+          { id: "wdh_seoulfood", name: "Seoul Food", korean: true, rating: 4.9, reviews: 847, meal: "저녁 추천", price: "$$", hours: "화~토 12:00~21:00 / 일 ~20:00 (월 휴무)", desc: "18 Liliencron St · 16일차(금) 정상 영업, 리뷰 840+ 인기 한식당", url: "https://maps.google.com/?cid=8208664662291836274&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" }
+        ]
+      },
+      {
+        country: "namibia",
+        region: "🇳🇦 나미비아 · 스와코프문트",
+        days: "18~19일차 · 1/17(일)~1/18(월)",
+        hotel: "Hotel Schweizerhaus / Cafe Anton",
+        meals: "18·19일차 저녁 자유 (19일차 13시 이후 자유)",
+        places: [
+          { id: "swk_bluegrass", name: "BlueGrass", rating: 4.6, reviews: 1316, meal: "일·월 저녁", price: "$$", hours: "매일 11:00~22:00", desc: "일요일·월요일 모두 영업 · 리뷰 1,300+ 인기 맛집", url: "https://www.google.com/maps/search/?api=1&query=BlueGrass+Swakopmund%2C+Namibia" },
+          { id: "swk_ankerplatz", name: "Ankerplatz Restaurant and wine bar", rating: 4.7, reviews: 610, meal: "19일차(월)만", price: "$$", hours: "월~목 11:00~22:00 (금~일 휴무)", desc: "18일차(일) 휴무 → 19일차(월) 방문 추천", url: "https://www.google.com/maps/search/?api=1&query=Ankerplatz+Restaurant+and+wine+bar+Swakopmund%2C+Namibia" },
+          { id: "swk_butcher", name: "Butcher Block Steakhouse, Swakopmund", rating: 4.6, reviews: 8, meal: "일·월 저녁", price: "$$", hours: "일·월 11:30~21:00", desc: "호텔 도보권 스테이크하우스", url: "https://www.google.com/maps/search/?api=1&query=Butcher+Block+Steakhouse%2C+Swakopmund+Swakopmund%2C+Namibia" }
+        ]
+      },
+      {
+        country: "southafrica",
+        region: "🇿🇦 남아공 · 볼더스 비치 & 케이프타운 시내",
+        days: "20~22일차 · 1/19(화)~1/21(목)",
+        hotel: "ONOMO Hotel Cape Town – Inn On The Square",
+        meals: "21일차 점심(볼더스 비치) · 20~22일차 저녁 자유",
+        places: [
+          { id: "cpt_penguin", name: "The Peckish Penguin - Smash Burgers", rating: 5.0, reviews: 329, meal: "21일차 점심", price: "$", hours: "수 11:30~16:30 (금·토 휴무)", desc: "볼더스 비치 인근 · 평점 5.0 스매시버거", url: "https://www.google.com/maps/search/?api=1&query=The+Peckish+Penguin+-+Smash+Burgers+Cape+Town%2C+South+Africa" },
+          { id: "cpt_lighthouse", name: "The Lighthouse Cafe", rating: 4.6, reviews: 1518, meal: "21일차 점심", price: "$$", hours: "수 08:30~22:00 (금 휴무)", desc: "시몬스타운 · 펭귄 관람 후 점심 대표 맛집", url: "https://www.google.com/maps/search/?api=1&query=The+Lighthouse+Cafe+Cape+Town%2C+South+Africa" },
+          { id: "cpt_belly", name: "Belly of the beast", rating: 4.8, reviews: 1264, meal: "저녁 추천", price: "$$$$", hours: "화~목 12:00~15:00 / 18:30~22:00", desc: "CBD 셰프 테이스팅 코스 (사전 예약 권장)", url: "https://www.google.com/maps/search/?api=1&query=Belly+of+the+beast+Cape+Town%2C+South+Africa" },
+          { id: "cpt_bare", name: "Bare", rating: 4.8, reviews: 122, meal: "저녁 추천", price: "$$", hours: "화~목 12:00~23:00 (월 휴무)", desc: "호텔 도보권 Shortmarket St · 세련된 비스트로", url: "https://www.google.com/maps/search/?api=1&query=Bare+Cape+Town%2C+South+Africa" },
+          { id: "cpt_florentin", name: "Florentin", rating: 4.7, reviews: 395, meal: "저녁 추천", price: "$$", hours: "화~목 08:00~21:30 (금 휴무)", desc: "호텔 도보권 Loop St · 지중해풍 캐주얼", url: "https://www.google.com/maps/search/?api=1&query=Florentin+Cape+Town%2C+South+Africa" },
+          { id: "cpt_wes", name: "The Wes Bistro & Bar", rating: 4.6, reviews: 371, meal: "저녁 추천", price: "$$$", hours: "화~목 07:00~22:30", desc: "호텔 도보권 Shortmarket St · 클래식 비스트로", url: "https://www.google.com/maps/search/?api=1&query=The+Wes+Bistro+%26+Bar+Cape+Town%2C+South+Africa" },
+          { id: "cpt_minari", name: "Minari Korean Kitchen", korean: true, rating: 4.7, reviews: 545, meal: "21일차 점심", price: "$", hours: "매일 11:00~18:30", desc: "시몬스타운 Boardwalk · 볼더스 비치 펭귄 관람 후 점심 동선 최적", url: "https://maps.google.com/?cid=11915642566695008061&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+          { id: "cpt_maru", name: "Maru Korean Steakhouse", korean: true, rating: 4.5, reviews: 275, meal: "저녁 추천", price: "$$$", hours: "일~수 12:00~22:30 / 목 ~24:00", desc: "107 Bree St CBD · ONOMO 호텔 도보권 한식 스테이크·구이", url: "https://maps.google.com/?cid=14701186289275887941&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+          { id: "cpt_seoulpocha", name: "Seoul Pocha Korean Restaurant", korean: true, rating: 4.7, reviews: 422, meal: "점심·저녁", price: "$$", hours: "매일 12:00~20:00", desc: "Rondebosch · 정통 한식·포차 메뉴 (우버 이동)", url: "https://maps.google.com/?cid=8175052641088663462&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+          { id: "cpt_seongbuk", name: "성북정 (Korean Restaurant)", korean: true, rating: 4.5, reviews: 514, meal: "점심·저녁", price: "$$", hours: "매일 11:30~20:00", desc: "Claremont · 오래된 인기 정통 한식당 (우버 이동)", url: "https://maps.google.com/?cid=4563515499660426176&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" }
+        ]
+      }
+    ];
+
+    let activeDiningCountry = sessionStorage.getItem("af_dcountry") || "all";
+
+    function renderDining() {
+      const grid = document.getElementById("diningGrid");
+      const linkPool = document.getElementById("staticDiningLinks");
+      if (!grid || !linkPool) return;
+      grid.querySelectorAll(".dining-map-link[data-food-link]").forEach(a => linkPool.appendChild(a));
+      const groups = activeDiningCountry === "all"
+        ? DINING_GROUPS
+        : activeDiningCountry === "korean"
+          ? DINING_GROUPS
+              .map(g => ({ ...g, places: g.places.filter(p => p.korean) }))
+              .filter(g => g.places.length > 0)
+          : DINING_GROUPS.filter(g => g.country === activeDiningCountry);
+
+      let pickedCount = 0;
+      DINING_GROUPS.forEach(g => g.places.forEach(p => {
+        if (localStorage.getItem("food_pick_" + p.id) === "1") pickedCount++;
+      }));
+      document.getElementById("diningPickedCount").textContent = pickedCount + "곳";
+
+      grid.innerHTML = groups.map(g => `
+        <div class="dining-group">
+          <div class="dining-group-head">
+            <div class="dining-group-title">
+              <span>${g.region}</span>
+              <span class="stay-nights">${g.days}</span>
+            </div>
+            <div class="dining-group-meta">
+              숙소: <strong>${g.hotel}</strong><br />
+              자유식: ${g.meals}
+            </div>
+          </div>
+          <div class="board-grid">
+            ${g.places.map(p => {
+              const picked = localStorage.getItem("food_pick_" + p.id) === "1";
+              return `
+                <article class="dining-card ${picked ? "picked" : ""}">
+                  <div class="dining-card-top">
+                    <div class="dining-name">${p.name}</div>
+                    <span class="dining-rating">★ ${p.rating.toFixed(1)} (${p.reviews.toLocaleString()})</span>
+                  </div>
+                  <div class="dining-tags">
+                    ${p.korean ? `<span class="dining-tag korean">${typeof p.korean === "string" ? p.korean : "한식"}</span>` : ""}
+                    <span class="dining-tag">${p.meal}</span>
+                    ${p.price && p.price !== "·" ? `<span class="dining-tag">${({ "$": "가격 저렴", "$$": "가격 보통", "$$$": "가격 비쌈", "$$$$": "가격 고급" }[p.price] || p.price)}</span>` : ""}
+                    <span class="dining-tag">${p.hours}</span>
+                  </div>
+                  <div class="dining-desc">${p.desc}</div>
+                  <div class="dining-foot">
+                    <span class="dining-map-slot" data-food-slot="${p.id}"></span>
+                    <button class="dining-fav-btn ${picked ? "picked" : ""}" data-food-id="${p.id}">${picked ? "★ 찜됨" : "☆ 찜"}</button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".dining-map-slot[data-food-slot]").forEach(slot => {
+        const a = linkPool.querySelector(`[data-food-link="${slot.dataset.foodSlot}"]`);
+        if (a) slot.replaceWith(a);
+      });
+
+      grid.querySelectorAll(".dining-fav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = "food_pick_" + btn.dataset.foodId;
+          if (localStorage.getItem(key) === "1") {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, "1");
+          }
+          renderDining();
+        });
+      });
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      sessionStorage.setItem("af_tab", tab);
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      ["schedule", "optional", "flights", "stays", "dining", "packing"].forEach(name => {
+        document.getElementById("view-" + name).classList.toggle("hidden", name !== tab);
+      });
+      document.getElementById("routeRail").classList.toggle("hidden", tab !== "schedule");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => switchTab(b.dataset.tab));
+    });
+
+    document.querySelectorAll(".route-chip").forEach(c => {
+      c.classList.toggle("active", c.dataset.country === activeCountry);
+      c.addEventListener("click", () => {
+        activeCountry = c.dataset.country;
+        sessionStorage.setItem("af_country", activeCountry);
+        document.querySelectorAll(".route-chip").forEach(x => x.classList.toggle("active", x.dataset.country === activeCountry));
+        renderDays();
+      });
+    });
+
+    document.querySelectorAll(".pill-btn[data-kind]").forEach(p => {
+      p.classList.toggle("active", p.dataset.kind === activeKind);
+      p.addEventListener("click", () => {
+        activeKind = p.dataset.kind;
+        sessionStorage.setItem("af_kind", activeKind);
+        document.querySelectorAll(".pill-btn[data-kind]").forEach(x => x.classList.toggle("active", x.dataset.kind === activeKind));
+        renderDays();
+      });
+    });
+
+    document.getElementById("addPackBtn").addEventListener("click", addCustomPack);
+    document.getElementById("newPackInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addCustomPack();
+    });
+
+    document.querySelectorAll("#diningFilters .pill-btn").forEach(p => {
+      p.classList.toggle("active", p.dataset.dcountry === activeDiningCountry);
+      p.addEventListener("click", () => {
+        activeDiningCountry = p.dataset.dcountry;
+        sessionStorage.setItem("af_dcountry", activeDiningCountry);
+        document.querySelectorAll("#diningFilters .pill-btn").forEach(x => x.classList.toggle("active", x.dataset.dcountry === activeDiningCountry));
+        renderDining();
+      });
+    });
+
+    updateDday();
+    switchTab(activeTab);
+    renderDays();
+    renderOptionalTours();
+    renderFlights();
+    renderStays();
+    renderDining();
+    renderPacking();
+  </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
