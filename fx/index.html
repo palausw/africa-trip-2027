@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여행 환율 계산기 · 아프리카</title>
+<meta name="description" content="아프리카 여행 환율 계산기 · 2026-12-31 매매기준율 기준 · 아프리카 7개국 통화 + KRW">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F5;
+    --fill-strong: #E7EAEE;
+    --text: #111214;
+    --quiet: #646A73;
+    --faint: #8F96A0;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --green: #12805C;
+    --amber: #B25E09;
+    --red: #C62828;
+    --radius-card: 20px;
+    --radius-part: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --fill-strong: rgb(255 255 255 / .14);
+      --text: #F4F5F7;
+      --quiet: #B2B7C2;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #4ADE80;
+      --amber: #FBBF24;
+      --red: #F87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    min-height: 100dvh;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .shell {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px 4px;
+  }
+  .head h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .head .meta {
+    font-size: 12px;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+
+  /* Hero card */
+  .hero {
+    background: linear-gradient(135deg, #14181F 0%, #1B2A3D 55%, #24415E 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+  .base-btn {
+    appearance: none;
+    border: 0;
+    background: rgb(255 255 255 / .14);
+    color: #FFFFFF;
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+    max-width: 100%;
+  }
+  .base-btn:active { transform: scale(.97); }
+  .base-btn .code {
+    font-size: 13px;
+    color: rgb(255 255 255 / .78);
+    font-weight: 500;
+  }
+  .swap-group {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .hero-pill {
+    appearance: none;
+    border: 0;
+    background: rgb(255 255 255 / .12);
+    color: #FFFFFF;
+    border-radius: 999px;
+    min-height: 38px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .hero-pill:active { transform: scale(.97); }
+  .hero-pill.active {
+    background: #FFFFFF;
+    color: #111214;
+  }
+
+  .amount-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgb(255 255 255 / .12);
+    border-radius: var(--radius-part);
+    padding: 6px 10px 6px 14px;
+    min-height: 60px;
+  }
+  .amount-row:focus-within {
+    box-shadow: 0 0 0 2px #FFFFFF;
+  }
+  .amount-input {
+    appearance: none;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    width: 100%;
+    min-width: 0;
+  }
+  .amount-input::placeholder { color: rgb(255 255 255 / .45); }
+  .unit-tag {
+    font-size: 16px;
+    font-weight: 600;
+    color: rgb(255 255 255 / .78);
+    flex-shrink: 0;
+  }
+  .clear-btn {
+    appearance: none;
+    border: 0;
+    background: rgb(255 255 255 / .16);
+    color: #FFFFFF;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 120ms ease-out;
+  }
+  .clear-btn:active { transform: scale(.93); }
+
+  .hero-result {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hero-krw {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+  .hero-krw .unit {
+    font-size: 20px;
+    font-weight: 600;
+    color: rgb(255 255 255 / .76);
+    margin-left: 3px;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgb(255 255 255 / .76);
+    line-height: 1.4;
+  }
+
+  .presets {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    min-width: 0;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .preset-btn {
+    appearance: none;
+    border: 0;
+    background: rgb(255 255 255 / .14);
+    color: #FFFFFF;
+    border-radius: 999px;
+    min-height: 38px;
+    padding: 6px 13px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out;
+  }
+  .preset-btn:active { transform: scale(.96); }
+
+  /* Controls row */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .fee-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .fee-row::-webkit-scrollbar { display: none; }
+  .fee-btn {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    border-radius: 999px;
+    min-height: 36px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .fee-btn:active { transform: scale(.96); }
+  .fee-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Currency list card */
+  .list-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .curr-row {
+    appearance: none;
+    border: 0;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: var(--text);
+    border-radius: 14px;
+    padding: 12px;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    font: inherit;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .curr-row:active { transform: scale(.985); }
+  .curr-row.selected {
+    background: var(--fill);
+  }
+  .curr-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .flag {
+    font-size: 26px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .curr-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .curr-name {
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.25;
+  }
+  .curr-code {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .curr-desc {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.3;
+  }
+  .curr-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .curr-val {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .curr-val .u {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--quiet);
+    margin-left: 3px;
+  }
+  .curr-rate {
+    font-size: 11px;
+    color: var(--quiet);
+    line-height: 1.2;
+  }
+  .edited-tag {
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  /* Settings card */
+  .settings-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .settings-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .settings-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .toggle-btn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 999px;
+    min-height: 36px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .toggle-btn:active { transform: scale(.96); }
+  .rate-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 600px) {
+    .rate-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .rate-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--fill);
+    border-radius: var(--radius-part);
+    padding: 8px 12px;
+    min-height: 48px;
+  }
+  .rate-item label {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .rate-item input {
+    appearance: none;
+    border: 0;
+    outline: none;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    width: 110px;
+    text-align: right;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .rate-item input:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .rate-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .reset-btn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: var(--radius-part);
+    min-height: 44px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .reset-btn:active { transform: scale(.97); }
+  .reset-btn.confirm {
+    background: var(--red);
+    color: #FFFFFF;
+  }
+
+  .foot {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+    padding: 0 4px;
+    text-align: center;
+  }
+  .hidden { display: none !important; }
+  .glyph { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+  @media (min-width: 700px) {
+    .list-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="head">
+    <h1>여행 환율 계산기</h1>
+    <span class="meta" id="rateDateMeta">2026-12-31 매매기준율</span>
+  </header>
+
+  <section class="hero" aria-label="환율 계산">
+    <div class="hero-top">
+      <button type="button" class="base-btn" id="baseSummary" aria-label="현재 입력 통화">
+        <span id="baseFlag">🇿🇦</span>
+        <span id="baseName">남아공 랜드</span>
+        <span class="code" id="baseCode">ZAR</span>
+      </button>
+      <div class="swap-group">
+        <button type="button" class="hero-pill" id="quickKrw">원화</button>
+        <button type="button" class="hero-pill" id="quickUsd">USD</button>
+      </div>
+    </div>
+
+    <div class="amount-row">
+      <input id="amountInput" class="amount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="금액 입력">
+      <span class="unit-tag" id="inputUnit">ZAR</span>
+      <button type="button" class="clear-btn" id="clearBtn" aria-label="지우기">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.3 6.3l11.4 11.4M17.7 6.3L6.3 17.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="hero-result">
+      <div class="hero-krw" id="heroPrimary">278,588<span class="unit">원</span></div>
+      <div class="hero-sub" id="heroSub">약 $208.85 USD · 1 ZAR = 74.29원</div>
+    </div>
+
+    <div class="presets" id="presetRow"></div>
+  </section>
+
+  <div class="controls">
+    <div class="fee-row" aria-label="카드·환전 수수료">
+      <button type="button" class="fee-btn active" data-fee="0">기준율</button>
+      <button type="button" class="fee-btn" data-fee="1.5">+1.5%</button>
+      <button type="button" class="fee-btn" data-fee="2.5">+2.5%</button>
+      <button type="button" class="fee-btn" data-fee="3">+3%</button>
+    </div>
+  </div>
+
+  <section class="list-card" id="currencyList" aria-label="국가별 환산 결과"></section>
+
+  <section class="settings-card" aria-label="환율 관리">
+    <div class="settings-head">
+      <h2 class="settings-title">환율 직접 수정</h2>
+      <button type="button" class="toggle-btn" id="toggleEditBtn">열기</button>
+    </div>
+    <div id="editPanel" class="hidden">
+      <div class="rate-grid" id="rateGrid"></div>
+      <div class="rate-actions" style="margin-top: 12px;">
+        <button type="button" class="reset-btn" id="resetRatesBtn">기본값 복원</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">
+    공유용 · 아프리카 7개국 통화(USD·ZAR·NAD·KES·TZS·ZMW·ZWG) + KRW<br>
+    2026-12-31 매매기준율(ExchangeRate-API · RBZ 공식 기준) 기준 · 수정한 환율은 보는 기기의 브라우저에만 저장됩니다. 목록에서 나라를 누르면 입력 통화가 바뀝니다.
+  </p>
+</main>
+
+<script>
+const DEFAULT_RATES = {
+  KRW: 1,
+  USD: 1333.88,
+  ZAR: 74.29,
+  NAD: 74.29,
+  KES: 10.267,
+  TZS: 0.4756,
+  ZMW: 58.64,
+  ZWG: 50.98
+};
+
+const CURRENCIES = [
+  { code: 'ZAR', flag: '🇿🇦', name: '남아공 랜드', desc: '케이프타운 · 20~24일차', decimals: 2, presets: [100, 500, 1000, 3750, 5000] },
+  { code: 'NAD', flag: '🇳🇦', name: '나미비아 달러', desc: '빈트후크·스와코프문트 · ZAR 1:1 고정', decimals: 2, presets: [100, 500, 1000, 2000, 5000] },
+  { code: 'USD', flag: '🇺🇸', name: '미국 달러', desc: '아프리카 공통 · 비자·투어·팁', decimals: 2, presets: [10, 20, 50, 100, 200] },
+  { code: 'KES', flag: '🇰🇪', name: '케냐 실링', desc: '나이로비 · 1~2일차', decimals: 0, presets: [500, 1000, 2500, 5000, 10000] },
+  { code: 'TZS', flag: '🇹🇿', name: '탄자니아 실링', desc: '아루샤·모시·잔지바르 · 3~11일차', decimals: 0, presets: [10000, 25000, 50000, 100000, 200000] },
+  { code: 'ZMW', flag: '🇿🇲', name: '잠비아 콰차', desc: '리빙스턴 · 빅토리아폭포', decimals: 2, presets: [100, 250, 500, 1000, 2000] },
+  { code: 'ZWG', flag: '🇿🇼', name: '짐바브웨 골드(ZiG)', desc: '빅토리아폭포 · 현지 대부분 USD 사용', decimals: 2, presets: [50, 100, 250, 500, 1000] },
+  { code: 'KRW', flag: '🇰🇷', name: '한국 원', desc: '기준 통화', decimals: 0, presets: [10000, 50000, 100000, 300000, 500000] }
+];
+
+const byCode = Object.fromEntries(CURRENCIES.map(c => [c.code, c]));
+
+let rates = { ...DEFAULT_RATES };
+let editedCodes = new Set();
+
+function loadSavedRates() {
+  CURRENCIES.forEach(c => {
+    if (c.code === 'KRW') return;
+    try {
+      const raw = localStorage.getItem('fx_share_rate_' + c.code);
+      if (raw !== null && raw !== '') {
+        const val = parseFloat(raw);
+        if (isFinite(val) && val > 0) {
+          rates[c.code] = val;
+          editedCodes.add(c.code);
+        }
+      }
+    } catch (e) {}
+  });
+}
+
+let state = {
+  base: 'ZAR',
+  amount: '3750',
+  fee: 0
+};
+
+function loadSession() {
+  try {
+    const b = sessionStorage.getItem('fx_share_base');
+    const a = sessionStorage.getItem('fx_share_amount');
+    const f = sessionStorage.getItem('fx_share_fee');
+    if (b && byCode[b]) state.base = b;
+    if (a !== null) state.amount = a;
+    if (f !== null && isFinite(parseFloat(f))) state.fee = parseFloat(f);
+  } catch (e) {}
+}
+
+function saveSession() {
+  try {
+    sessionStorage.setItem('fx_share_base', state.base);
+    sessionStorage.setItem('fx_share_amount', state.amount);
+    sessionStorage.setItem('fx_share_fee', String(state.fee));
+  } catch (e) {}
+}
+
+function parseAmount(str) {
+  const cleaned = String(str || '').replace(/[^\d.]/g, '');
+  const v = parseFloat(cleaned);
+  return isFinite(v) && v >= 0 ? v : 0;
+}
+
+function fmtNum(val, decimals) {
+  if (!isFinite(val)) return '0';
+  return val.toLocaleString('ko-KR', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: decimals
+  });
+}
+
+function fmtRate(rate) {
+  if (rate >= 100) return rate.toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+  if (rate >= 10) return rate.toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+  if (rate >= 1) return rate.toLocaleString('ko-KR', { maximumFractionDigits: 3 });
+  return rate.toLocaleString('ko-KR', { maximumFractionDigits: 4 });
+}
+
+function feeMultiplier() {
+  return 1 + state.fee / 100;
+}
+
+function getEffectiveRate(code) {
+  if (code === 'KRW') return 1;
+  return rates[code] * feeMultiplier();
+}
+
+function convert(amount, fromCode, toCode) {
+  if (fromCode === toCode) return amount;
+  // When converting foreign -> KRW, card fee makes foreign cost more KRW.
+  // When converting KRW -> foreign, fee yields slightly less foreign.
+  const krwVal = fromCode === 'KRW' ? amount : amount * getEffectiveRate(fromCode);
+  if (toCode === 'KRW') return krwVal;
+  return krwVal / getEffectiveRate(toCode);
+}
+
+const elAmount = document.getElementById('amountInput');
+const elBaseFlag = document.getElementById('baseFlag');
+const elBaseName = document.getElementById('baseName');
+const elBaseCode = document.getElementById('baseCode');
+const elInputUnit = document.getElementById('inputUnit');
+const elHeroPrimary = document.getElementById('heroPrimary');
+const elHeroSub = document.getElementById('heroSub');
+const elPresetRow = document.getElementById('presetRow');
+const elCurrencyList = document.getElementById('currencyList');
+const elQuickKrw = document.getElementById('quickKrw');
+const elQuickUsd = document.getElementById('quickUsd');
+const elRateGrid = document.getElementById('rateGrid');
+const elEditPanel = document.getElementById('editPanel');
+const elToggleEdit = document.getElementById('toggleEditBtn');
+const elResetBtn = document.getElementById('resetRatesBtn');
+
+function renderHero() {
+  const baseInfo = byCode[state.base];
+  const amt = parseAmount(state.amount);
+
+  elBaseFlag.textContent = baseInfo.flag;
+  elBaseName.textContent = baseInfo.name;
+  elBaseCode.textContent = baseInfo.code;
+  elInputUnit.textContent = baseInfo.code;
+  elQuickKrw.classList.toggle('active', state.base === 'KRW');
+  elQuickUsd.classList.toggle('active', state.base === 'USD');
+
+  const feeNote = state.fee > 0 ? ` · 수수료 +${state.fee}% 포함` : '';
+  if (state.base === 'KRW') {
+    const usdVal = convert(amt, 'KRW', 'USD');
+    elHeroPrimary.innerHTML = `${fmtNum(usdVal, 2)}<span class="unit">USD</span>`;
+    elHeroSub.textContent = `1 USD = ${fmtRate(getEffectiveRate('USD'))}원${feeNote}`;
+  } else {
+    const krwVal = convert(amt, state.base, 'KRW');
+    elHeroPrimary.innerHTML = `${fmtNum(Math.round(krwVal), 0)}<span class="unit">원</span>`;
+    if (state.base === 'USD') {
+      elHeroSub.textContent = `1 USD = ${fmtRate(getEffectiveRate('USD'))}원${feeNote}`;
+    } else {
+      const usdVal = convert(amt, state.base, 'USD');
+      elHeroSub.textContent = `약 $${fmtNum(usdVal, 2)} USD · 1 ${state.base} = ${fmtRate(getEffectiveRate(state.base))}원${feeNote}`;
+    }
+  }
+
+  elPresetRow.innerHTML = '';
+  baseInfo.presets.forEach(p => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'preset-btn';
+    btn.textContent = p.toLocaleString('ko-KR');
+    btn.addEventListener('click', () => {
+      state.amount = String(p);
+      elAmount.value = p.toLocaleString('ko-KR');
+      saveSession();
+      renderHero();
+      renderList();
+    });
+    elPresetRow.appendChild(btn);
+  });
+}
+
+function renderList() {
+  const amt = parseAmount(state.amount);
+  elCurrencyList.innerHTML = '';
+  CURRENCIES.forEach(c => {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'curr-row' + (c.code === state.base ? ' selected' : '');
+    const conv = convert(amt, state.base, c.code);
+    const valStr = c.code === 'KRW' || c.code === 'KES' || c.code === 'TZS'
+      ? fmtNum(Math.round(conv), 0)
+      : fmtNum(conv, c.decimals);
+
+    const rateLine = c.code === 'KRW'
+      ? '기준 통화'
+      : `1 ${c.code} = ${fmtRate(getEffectiveRate(c.code))}원${editedCodes.has(c.code) ? ' · <span class="edited-tag">수정됨</span>' : ''}`;
+
+    row.innerHTML = `
+      <div class="curr-left">
+        <span class="flag" aria-hidden="true">${c.flag}</span>
+        <div class="curr-info">
+          <div class="curr-name">${c.name} <span class="curr-code">${c.code}</span></div>
+          <div class="curr-desc">${c.desc}</div>
+        </div>
+      </div>
+      <div class="curr-right">
+        <div class="curr-val">${valStr}<span class="u">${c.code === 'KRW' ? '원' : c.code}</span></div>
+        <div class="curr-rate">${rateLine}</div>
+      </div>
+    `;
+    row.addEventListener('click', () => {
+      state.base = c.code;
+      saveSession();
+      renderHero();
+      renderList();
+      elAmount.focus();
+    });
+    elCurrencyList.appendChild(row);
+  });
+}
+
+function renderRateEditor() {
+  elRateGrid.innerHTML = '';
+  CURRENCIES.filter(c => c.code !== 'KRW').forEach(c => {
+    const item = document.createElement('div');
+    item.className = 'rate-item';
+    const label = document.createElement('label');
+    label.htmlFor = 'edit_' + c.code;
+    label.textContent = `${c.flag} 1 ${c.code}`;
+    const input = document.createElement('input');
+    input.id = 'edit_' + c.code;
+    input.type = 'number';
+    input.step = 'any';
+    input.min = '0.0001';
+    input.value = rates[c.code];
+    input.addEventListener('change', () => {
+      const v = parseFloat(input.value);
+      if (isFinite(v) && v > 0) {
+        rates[c.code] = v;
+        editedCodes.add(c.code);
+        try { localStorage.setItem('fx_share_rate_' + c.code, String(v)); } catch (e) {}
+        renderHero();
+        renderList();
+      } else {
+        input.value = rates[c.code];
+      }
+    });
+    item.appendChild(label);
+    item.appendChild(input);
+    elRateGrid.appendChild(item);
+  });
+}
+
+elAmount.addEventListener('input', () => {
+  state.amount = elAmount.value;
+  saveSession();
+  renderHero();
+  renderList();
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  state.amount = '';
+  elAmount.value = '';
+  saveSession();
+  renderHero();
+  renderList();
+  elAmount.focus();
+});
+
+elQuickKrw.addEventListener('click', () => {
+  state.base = 'KRW';
+  saveSession();
+  renderHero();
+  renderList();
+});
+
+elQuickUsd.addEventListener('click', () => {
+  state.base = 'USD';
+  saveSession();
+  renderHero();
+  renderList();
+});
+
+document.querySelectorAll('.fee-btn[data-fee]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.fee = parseFloat(btn.dataset.fee);
+    document.querySelectorAll('.fee-btn[data-fee]').forEach(b => b.classList.toggle('active', b === btn));
+    saveSession();
+    renderHero();
+    renderList();
+  });
+});
+
+elToggleEdit.addEventListener('click', () => {
+  const hidden = elEditPanel.classList.toggle('hidden');
+  elToggleEdit.textContent = hidden ? '열기' : '닫기';
+  if (!hidden) renderRateEditor();
+});
+
+let resetConfirmTimer = null;
+elResetBtn.addEventListener('click', () => {
+  if (!elResetBtn.classList.contains('confirm')) {
+    elResetBtn.classList.add('confirm');
+    elResetBtn.textContent = '한 번 더 눌러 복원';
+    clearTimeout(resetConfirmTimer);
+    resetConfirmTimer = setTimeout(() => {
+      elResetBtn.classList.remove('confirm');
+      elResetBtn.textContent = '기본값 복원';
+    }, 3500);
+    return;
+  }
+  clearTimeout(resetConfirmTimer);
+  elResetBtn.classList.remove('confirm');
+  elResetBtn.textContent = '기본값 복원';
+  rates = { ...DEFAULT_RATES };
+  editedCodes.clear();
+  CURRENCIES.forEach(c => {
+    if (c.code === 'KRW') return;
+    try { localStorage.removeItem('fx_share_rate_' + c.code); } catch (e) {}
+  });
+  renderRateEditor();
+  renderHero();
+  renderList();
+});
+
+loadSavedRates();
+loadSession();
+elAmount.value = state.amount ? parseAmount(state.amount).toLocaleString('ko-KR', { maximumFractionDigits: 4 }) : '';
+document.querySelectorAll('.fee-btn[data-fee]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.fee) === state.fee));
+renderHero();
+renderList();
+</script>
+</body>
+</html>
